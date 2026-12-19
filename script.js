@@ -789,4 +789,31 @@
     });
     $$('[data-link-group]', footer).forEach(g => g.addEventListener('pointerleave', () => { shown = false; marker.classList.remove('is-on'); }));
   })();
+
+  /* ---------------- background glow: lights up the folds around the cursor ---------------- */
+  (() => {
+    const glow = $('.glow');
+    if (!glow) return;
+    const follow = reduced ? 1 : .14;   // reduced motion: lights up in place, no trailing
+    let x = 0, y = 0, tx = 0, ty = 0, on = false, raf = 0;
+    const draw = () => {
+      glow.style.setProperty('--gx', `${x}px`); glow.style.setProperty('--gy', `${y}px`);
+      glow.style.setProperty('--scroll', `${scrollY}px`);
+    };
+    const tick = () => {
+      x += (tx - x) * follow; y += (ty - y) * follow;
+      draw();
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > .5 ? requestAnimationFrame(tick) : 0;
+    };
+    const show = v => { if (v !== on) { on = v; glow.classList.toggle('is-on', v); } };
+    document.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      tx = e.clientX; ty = e.clientY;
+      if (!on) { x = tx; y = ty; show(true); }
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+    addEventListener('scroll', () => on && draw(), { passive: true });
+    document.addEventListener('pointerout', e => { if (!e.relatedTarget) show(false); });
+    addEventListener('blur', () => show(false));
+  })();
 })();
