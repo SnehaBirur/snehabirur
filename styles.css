@@ -822,41 +822,25 @@ a:hover > .nav__badge .nav__badgeShape { transform: rotate(90deg); }
 }
 
 /* ---------------- background pattern ----------------
-   .pattern  sits behind the top of every page and fades into --bg.
-   .glow     the same folds, brighter, in a soft circle around the cursor; runs down to the footer
-             (below the pattern it continues with pattern-folds.png). Moved by script.js. */
+   .pattern  folds behind the top of every page, fading into --bg.
+   .folds    canvas that takes over from .pattern where there is a mouse: same picture, but each fold
+             moves forward and settles back around the cursor (background.js). */
 :root {
   --pattern-strength: .3;
-  --glow-strength: .22;
-  --glow-reach: min(210px, 32vw);
   --pattern-h: calc(max(100vh, var(--u) * 1500) + 300px);
   --pattern-w: max(100vw, var(--pattern-h) * 1936 / 1742);
-  --pattern-x: calc((100vw - var(--pattern-w)) / 2);
-  --pattern-ih: calc(var(--pattern-w) * 1742 / 1936);
 }
 .pattern {
   position: absolute; inset: 0 0 auto; z-index: -1; height: var(--pattern-h);
   pointer-events: none; opacity: var(--pattern-strength);
-  background: url(images/pattern.png) var(--pattern-x) 0 / var(--pattern-w) var(--pattern-ih) no-repeat;
+  background: url(images/pattern.png) calc((100vw - var(--pattern-w)) / 2) 0 / var(--pattern-w) calc(var(--pattern-w) * 1742 / 1936) no-repeat;
   -webkit-mask-image: linear-gradient(#000 35%, #000000d9 48%, #00000094 62%, #0000004d 76%, #00000017 89%, transparent);
   mask-image: linear-gradient(#000 35%, #000000d9 48%, #00000094 62%, #0000004d 76%, #00000017 89%, transparent);
 }
-.glow {
-  --gx: 0px; --gy: 0px; --scroll: 0px;
-  --left: calc(var(--gx) - var(--glow-reach)); --top: calc(var(--gy) - var(--glow-reach));
-  position: fixed; top: 0; left: 0; z-index: -1;
-  width: calc(var(--glow-reach) * 2); height: calc(var(--glow-reach) * 2);
-  transform: translate(var(--left), var(--top));
-  pointer-events: none; opacity: 0; transition: opacity .7s ease-out;
-  background:
-    url(images/pattern.png) calc(var(--pattern-x) - var(--left)) calc(0px - var(--scroll) - var(--top)) / var(--pattern-w) var(--pattern-ih) no-repeat,
-    url(images/pattern-folds.png) calc(var(--pattern-x) - var(--left)) calc(var(--pattern-ih) - 1px - var(--scroll) - var(--top)) / var(--pattern-w) 100000px no-repeat;
-  -webkit-mask-image: radial-gradient(closest-side, #000, #00000080 45%, #00000026 75%, transparent);
-  mask-image: radial-gradient(closest-side, #000, #00000080 45%, #00000026 75%, transparent);
-}
-.glow.is-on { opacity: var(--glow-strength); transition-duration: .35s; }
-:root[data-glitter="off"] :is(.pattern, .glow) { filter: invert(1); }
-/* same grey as --card, but see-through so the glow carries on behind it */
+.folds { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.pattern.is-live { visibility: hidden; }
+:root[data-glitter="off"] :is(.pattern, .folds) { filter: invert(1); }
+/* same grey as --card, but see-through so the folds carry on behind it */
 @media (hover: hover) and (min-width: 1101px), (hover: hover) and (min-width: 701px) and (orientation: landscape) {
   :root:not([data-glitter="off"]) .quote { background: #ffffff12; }
 }
