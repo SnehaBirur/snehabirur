@@ -539,15 +539,13 @@
       const build = () => {
         if (scene) { scene.tl.kill(); stage.replaceChildren(); }
         scene = SCENES[slot.dataset.scene](stage);
-        if (reduced) scene.tl.seek(scene.still);
-        else if (visible) scene.tl.play();
+        if (visible) scene.tl.play();   // always animates, also with Reduce Motion on
       };
       const fit = () => gsap.set(stage, { scale: slot.clientWidth / 1200 });
       build(); fit();
       new ResizeObserver(fit).observe(slot);
       new IntersectionObserver(([e]) => {
         visible = e.isIntersecting;
-        if (reduced) return;
         visible ? scene.tl.play() : scene.tl.pause();
       }).observe(slot);
       modeListeners.add(build);   // colours are read when the scene is built
@@ -565,6 +563,13 @@
     let lastX = 0, lastT = 0, active = null, label = '', px = -100, py = -100, toX = null, toY = null, leanTimer = 0, closeTimer = 0, tracking = false;
     gsap.set(box, { scale: 0 }); gsap.set(shape, { '--lean': 0 });
     const quick = (prop, d) => d > 0 ? gsap.quickTo(cursor, prop, { duration: d, ease: 'power3.out' }) : v => gsap.set(cursor, { [prop]: v });
+
+    // keep the whole label inside the window
+    const side = () => {
+      const half = text.offsetWidth / 2, right = document.documentElement.clientWidth;
+      cursor.style.setProperty('--shift', Math.max(half - px, Math.min(0, right - half - px)));
+      cursor.classList.toggle('is-below', py < text.offsetHeight);
+    };
 
     const target = node => {
       const t = node?.closest?.('[data-cursor]') ?? null;
@@ -589,7 +594,7 @@
             .to(box, { width: text.offsetWidth, height: text.offsetHeight, duration: morph, ease: back() }, .4 * grow)
             .to(text, { opacity: 1, duration: .6 * morph, ease: 'power2.out' }, .6 * grow);
         }
-        active = t; label = txt;
+        active = t; label = txt; side();
       } else if (active) {
         clearTimeout(closeTimer);
         closeTimer = setTimeout(() => {
@@ -608,6 +613,7 @@
       px = e.clientX; py = e.clientY;
       if (!tracking) { tracking = true; target(e.target); }
       toX?.(px); toY?.(py);
+      if (active) side();
       const t = performance.now();
       if (active && !reduced && lastT) {
         const v = (px - lastX) / Math.max(1, t - lastT), max = num('--cursor-skew');
@@ -616,7 +622,12 @@
       }
       lastX = px; lastT = t;
     }, { passive: true });
-    document.addEventListener('pointerover', e => tracking && target(e.target));
+    document.addEventListener('pointerover', e => {
+      if (!tracking) return;
+      px = e.clientX; py = e.clientY;
+      target(e.target);
+      toX?.(px); toY?.(py);
+    });
     const recheck = () => tracking && target(document.elementFromPoint(px, py));
     addEventListener('scroll', recheck, { passive: true });
     addEventListener('cursor-recheck', recheck);
