@@ -2,7 +2,7 @@
    - smooth scroll (Lenis)
    - nav: hides on scroll down, returns with a bar on scroll up, phone menu, light / glitter mode
    - sticky chapter rail that follows the current chapter and folds into a rail over wide content
-   - film: scrub the walkthrough by hovering (desktop) or swiping (phone) the player
+   - film: the walkthrough video plays while in view, click to pause or resume
    - looping skeleton wireframes (GSAP timelines) that play while visible
    - "Open" / "Close" cursor pill, image lightbox
    - moment videos play while visible, footer clock & lines, scroll to top
@@ -176,85 +176,39 @@
   })();
 
   /* ---------------- film player ---------------- */
+  // starts when the player scrolls into view, pauses when it leaves; click / tap / Space toggles it
   (() => {
-    const film = $('[data-film]');
-    if (!film) return;
-    const section = film.closest('section');
-    const player = $('.film__player', film);
-    const video = $('.film__video', film);
-    const scrubLine = $('.film__scrub', film);
+    const player = $('.film__player');
+    const video = $('.film__video', player ?? document);
+    const src = video?.dataset.src;
+    if (!src) return;   // no video yet: the image below it shows
 
-    // plays only if a video source is given; otherwise the image below it shows
-    const src = video.dataset.src;
-    const real = !!src;
-    let dur = 28, held = false, inView = false, pending = null;
+    video.src = src;
+    video.addEventListener('loadeddata', () => video.classList.add('is-ready'), { once: true });
 
-    const play = () => { if (real && inView && !reduced && !held) video.play().catch(() => {}); };
-    const seek = t => {
-      if (!real) return;
-      const v = clamp(t, 0, dur - 0.05);
-      if (video.readyState === 0) {
-        pending = v;
-        if (video.preload !== 'auto') { video.preload = 'auto'; video.load(); }
-        return;
-      }
-      video.seeking ? (pending = v) : (video.currentTime = v);
+    let inView = false, stopped = false;   // stopped = paused by the visitor, stays paused until they click again
+    const sync = () => {
+      if (inView && !stopped) video.play().catch(() => {});
+      else video.pause();
+      player.setAttribute('aria-label', `${stopped ? 'Play' : 'Pause'} video: ${video.getAttribute('aria-label')}`);
     };
-    const hold = () => { held = true; if (real) video.pause(); };
-    const release = () => { held = false; play(); };
+    const toggle = () => { stopped = !stopped; sync(); };
 
-    if (real) {
-      video.src = src;
-      if (video.dataset.poster) video.poster = video.dataset.poster;
-      video.addEventListener('loadeddata', () => video.classList.add('is-ready'), { once: true });
-      const flush = () => { if (pending !== null) { const t = pending; pending = null; video.currentTime = t; } };
-      video.addEventListener('loadedmetadata', () => { if (video.duration) dur = video.duration; flush(); });
-      video.addEventListener('seeked', flush);
-    }
+    player.classList.add('is-playable');
+    player.setAttribute('role', 'button');
+    player.tabIndex = 0;
+    player.addEventListener('click', toggle);
+    player.addEventListener('keydown', e => {
+      if (e.key !== ' ' && e.key !== 'Enter') return;
+      e.preventDefault(); if (!e.repeat) toggle();
+    });
 
     new IntersectionObserver(([e]) => {
-      inView = e.isIntersecting;
-      if (inView) play(); else if (real) video.pause();
-    }).observe(section);
-
-    // hover-scrub the player (desktop) / swipe-scrub (phone)
-    let hoverTimer = 0, swipe = null;
-    const scrubLinear = e => {
-      const r = player.getBoundingClientRect();
-      seek(clamp((e.clientX - r.left) / r.width, 0, 1) * dur);
-    };
-    player.addEventListener('pointerdown', e => {
-      if (isPhone() && e.button === 0) swipe = { x: e.clientX, on: false };
-    });
-    player.addEventListener('pointermove', e => {
-      if (!isPhone()) {
-        if (e.pointerType !== 'mouse') return;
-        hold();
-        scrubLine.setAttribute('data-on', '');
-        clearTimeout(hoverTimer);
-        hoverTimer = setTimeout(() => { scrubLine.removeAttribute('data-on'); release(); }, 1200);
-        const r = player.getBoundingClientRect();
-        const f = clamp((e.clientX - r.left) / r.width, 0, 1);
-        scrubLine.style.transform = `translateX(${f * r.width}px)`;
-        seek(f * dur);
-        return;
-      }
-      if (!swipe) return;
-      if (!swipe.on && Math.abs(e.clientX - swipe.x) > 6) { swipe.on = true; player.setPointerCapture(e.pointerId); hold(); }
-      if (swipe.on) scrubLinear(e);
-    });
-    const endSwipe = (e, tap) => {
-      const s = swipe; swipe = null;
-      if (!s) return;
-      if (!s.on && tap) { hold(); scrubLinear(e); }
-      release();
-    };
-    player.addEventListener('pointerup', e => endSwipe(e, true));
-    player.addEventListener('pointercancel', e => endSwipe(e, false));
-    player.addEventListener('pointerleave', e => {
-      if (e.pointerType !== 'mouse' || isPhone()) return;
-      clearTimeout(hoverTimer); scrubLine.removeAttribute('data-on'); release();
-    });
+      const was = inView;
+      inView = e.isIntersecting && (was || e.intersectionRatio >= .4);
+      if (was !== inView) sync();
+    }, { threshold: [0, .4] }).observe(player);
+    sync();
   })();
 
   /* ---------------- skeleton wireframe scenes ---------------- */

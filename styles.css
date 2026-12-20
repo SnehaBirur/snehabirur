@@ -331,12 +331,8 @@ a:hover > .nav__badge .nav__badgeShape { transform: rotate(90deg); }
 .film__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .film__ph { display: grid; place-items: end start; }
 .film__ph::after { top: 46%; }
-.film__scrub {
-  position: absolute; top: 0; bottom: 0; left: calc(var(--u) * -1); width: calc(var(--u) * 2);
-  background: color-mix(in srgb, var(--accent) 80%, transparent);
-  opacity: 0; pointer-events: none;
-}
-.film__scrub[data-on] { opacity: 1; }
+.film__player.is-playable { cursor: pointer; }
+.film__player:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 /* ---------- 2. why ---------- */
 .why__top, .why__bottom { display: flex; justify-content: space-between; align-items: flex-start; }
@@ -779,7 +775,6 @@ a:hover > .nav__badge .nav__badgeShape { transform: rotate(90deg); }
   .final__coverPanel { width: 100%; height: calc(var(--p) * 348); }
   .final__coverShot { width: 74.4226%; }
   .film { margin-top: 0; }
-  .film__scrub { display: none; }
   .film__player { aspect-ratio: 402 / 253; max-height: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 
   /* footer */
