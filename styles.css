@@ -364,6 +364,7 @@ a:hover > .nav__badge .nav__badgeShape { transform: rotate(90deg); }
 .how__right { display: flex; flex-direction: column; gap: calc(var(--u) * 24); }
 .how__bottom { display: grid; grid-template-columns: var(--right) calc(var(--u) * 788); margin-top: calc(var(--u) * 164); }
 .how__notes { display: flex; flex-direction: column; gap: calc(var(--u) * 71); width: calc(var(--u) * 324); padding-top: calc(var(--u) * 6); }
+.how__notes p { text-align: justify; -webkit-hyphens: none; hyphens: none; }
 
 .market {
   --market-inset: calc((100% - var(--u) * 1186) / 2);

@@ -3,11 +3,11 @@
    The picture is embedded (last line) so this also works when the page is opened straight from disk. */
 (() => {
   /* ---- tuning ---- */
-  const LIFT = .52;      // how much wider a fold gets when fully forward
+  const LIFT = .60;      // how much wider a fold gets when fully forward
   const LIGHT = .42;     // how much lighter it gets
-  const TINT = .42;      // how much of the yellow accent a lifted fold picks up (0 = none)
+  const TINT = .65;      // how much of the yellow accent a lifted fold picks up (0 = none)
   const FAINT = .07;     // how visible lifted folds are further down, where the page is black
-  const REACH = 135;     // px to each side of the cursor
+  const REACH = 110;     // px to each side of the cursor
   const TALL = 210;      // px above and below the cursor
   const REST = 1400;     // ms without moving before the folds go back
 
