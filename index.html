@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sneha Birur · Senior Product Designer</title>
   <meta name="description" content="Portfolio of Sneha Birur, a senior product designer in Bangalore, India.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sneha Birur · Senior Product Designer">
+  <meta property="og:description" content="Product designer, making complex products feel like a simple conversation.">
+  <meta property="og:image" content="https://snehabirur.vercel.app/images/share-chatbot.jpg">
+  <meta property="og:url" content="https://snehabirur.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="images/favicon.png" type="image/png" sizes="48x48">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" sizes="any">
@@ -15,6 +21,7 @@
   <link rel="stylesheet" href="home.css">
 </head>
 <body>
+  <script src="page-transition.js"></script>
   <div class="pattern" aria-hidden="true"></div>
 
   <main>
@@ -27,18 +34,6 @@
           </a>
         </li>
       </ul>
-
-      <div class="nav__menu">
-        <button type="button" class="nav__menuButton" aria-expanded="false" aria-controls="nav-menu-list">
-          <span class="trim">menu</span>
-          <svg class="nav__caret" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-        </button>
-        <ul id="nav-menu-list" class="nav__menuList">
-            <li><a href="mailto:sneha.birur29@gmail.com" class="trim nav__menuItem" tabindex="-1">email</a></li>
-          <li><a href="https://www.linkedin.com/in/sneha-k-birur/" class="trim nav__menuItem" tabindex="-1" target="_blank" rel="noopener noreferrer">linkedIn</a></li>
-          <li><a href="resume.pdf" class="trim nav__menuItem" tabindex="-1" target="_blank" rel="noopener">resume</a></li>
-        </ul>
-      </div>
 
       <ul class="nav__right">
         <li class="nav__desk"><a href="mailto:sneha.birur29@gmail.com" class="trim nav__word">email</a></li>
@@ -54,34 +49,24 @@
         <ul><li>TVS Motor Company</li><li>Norton Motorcycles</li><li>Ontum Education</li><li>Mozaic Games</li></ul>
       </div>
       <div class="home__pair">
-        <div class="home__photo" data-cursor="I climb"><div class="ph ph--fill" data-ph="26"><img class="ph__img" src="images/26.png" alt="I climb" draggable="false"></div></div>
-        <div class="home__panel" data-cursor="I bake too"><div class="home__shot"><div class="ph ph--fill" data-ph="27"><img class="ph__img" src="images/27.png" alt="I bake too" draggable="false"></div></div></div>
+        <div class="home__photo" data-cursor="I climb"><div class="ph ph--fill" data-ph="26"><img class="ph__img" src="images/26.jpg" alt="Sneha at an indoor climbing wall" draggable="false"></div></div>
+        <div class="home__panel" data-cursor="I bake too"><div class="home__shot"><div class="ph ph--fill" data-ph="27"><img class="ph__img" src="images/27.jpg" alt="Freshly baked cookies in an oven tray" draggable="false"></div></div></div>
       </div>
     </header>
 
-    <section class="work" id="work" aria-label="Case studies">
-      <a class="work__card" href="conversational-ai-chatbot.html" data-cursor="Open">
-        <div class="work__photo"><div class="ph ph--fill" data-ph="28"><img class="ph__img" src="images/28.png" alt="" draggable="false"></div></div>
-        <div class="work__words">
-          <p class="trim quiet">TVS Motor Company</p>
-          <ul class="work__tags quiet"><li>Conversational AI</li><li>Product Design</li><li>Research</li><li>Testing</li></ul>
-          <div class="work__lead">
-            <h2 class="work__title trim accent">Conversational AI Chatbot</h2>
-            <p class="work__desc quiet">One chat for answers, vehicle recommendations and test rides, bringing in around 1,000 leads a month.</p>
-          </div>
-        </div>
-      </a>
-      <a class="work__card work__card--flip" href="norton-connect-app.html" data-cursor="Open">
-        <div class="work__photo"><div class="ph ph--fill" data-ph="29"><img class="ph__img" src="images/29.png" alt="" draggable="false"></div></div>
-        <div class="work__words">
-          <p class="trim quiet">Norton Motorcycles</p>
-          <ul class="work__tags quiet"><li>Connected Experience</li><li>Product Design</li><li>Mobile App</li></ul>
-          <div class="work__lead">
-            <h2 class="work__title trim accent">Norton Connect App</h2>
-            <p class="work__desc quiet">A simple, premium companion app that keeps owners connected to their motorcycle, even when they’re not riding.</p>
-          </div>
-        </div>
-      </a>
+    <section class="work px" id="work" aria-label="Case studies">
+      <span class="px__stop" aria-hidden="true"></span><span class="px__stop" aria-hidden="true"></span>
+      <div class="px__stage">
+        <canvas class="px__canvas" aria-hidden="true"></canvas>
+        <article class="px__item" data-src="images/28.jpg">
+          <a class="px__link" href="conversational-ai-chatbot.html" data-cursor="Open" aria-label="Conversational AI Chatbot"></a>
+          <div class="px__head"><p class="quiet">TVS Motor Company</p><h2 class="px__title">Conversational<br>AI Chatbot</h2></div>
+        </article>
+        <article class="px__item" data-src="images/29.jpg">
+          <a class="px__link" href="norton-connect-app.html" data-cursor="Open" aria-label="Norton Connect App"></a>
+          <div class="px__head"><p class="quiet">Norton Motorcycles</p><h2 class="px__title">Norton<br>Connect App</h2></div>
+        </article>
+      </div>
     </section>
 
     <!-- Custom cursor pill ("Open" / "Close") -->
@@ -98,7 +83,7 @@
     </div>
     <ul class="footer__group footer__links footer__right" data-link-group>
       <li><a href="#top" class="footer__item" data-scroll-top><span class="trim">home</span></a></li>
-      <li><a href="#work" class="footer__item"><span class="trim">case study</span></a></li>
+      <li><a href="#work" class="footer__item"><span class="trim">case studies</span></a></li>
       <li><a href="mailto:sneha.birur29@gmail.com" class="footer__item"><span class="trim">email</span></a></li>
       <li><a href="resume.pdf" class="footer__item" target="_blank" rel="noopener"><span class="trim">resume</span></a></li>
       <li><a href="https://www.linkedin.com/in/sneha-k-birur/" class="footer__item" target="_blank" rel="noopener noreferrer"><span class="trim">linkedIn</span></a></li>
@@ -126,8 +111,9 @@
   </div>
 
   <script src="vendor/gsap.min.js"></script>
-  <script src="vendor/lenis.min.js"></script>
   <script src="background.js"></script>
   <script src="script.js"></script>
+  <script src="case-studies.js"></script>
+  <script src="scroll-stops.js"></script>
 </body>
 </html>

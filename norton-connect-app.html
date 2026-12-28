@@ -4,7 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Norton Connect App · Sneha Birur</title>
-  <meta name="description" content="Norton Connect App case study.">
+  <meta name="description" content="Leading Norton’s first-ever app, bringing 127 years of brand legacy into the digital age.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Norton Connect App · Sneha Birur">
+  <meta property="og:description" content="Leading Norton’s first-ever app, bringing 127 years of brand legacy into the digital age.">
+  <meta property="og:image" content="https://snehabirur.vercel.app/images/share-norton.jpg">
+  <meta property="og:url" content="https://snehabirur.vercel.app/norton-connect-app.html">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="images/favicon.png" type="image/png" sizes="48x48">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" sizes="any">
@@ -14,6 +20,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <script src="page-transition.js"></script>
   <div class="pattern" aria-hidden="true"></div>
 
   <main>
@@ -27,18 +34,6 @@
         </li>
       </ul>
 
-      <div class="nav__menu">
-        <button type="button" class="nav__menuButton" aria-expanded="false" aria-controls="nav-menu-list">
-          <span class="trim">menu</span>
-          <svg class="nav__caret" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-        </button>
-        <ul id="nav-menu-list" class="nav__menuList">
-            <li><a href="mailto:sneha.birur29@gmail.com" class="trim nav__menuItem" tabindex="-1">email</a></li>
-          <li><a href="https://www.linkedin.com/in/sneha-k-birur/" class="trim nav__menuItem" tabindex="-1" target="_blank" rel="noopener noreferrer">linkedIn</a></li>
-          <li><a href="resume.pdf" class="trim nav__menuItem" tabindex="-1" target="_blank" rel="noopener">resume</a></li>
-        </ul>
-      </div>
-
       <ul class="nav__right">
         <li class="nav__desk"><a href="mailto:sneha.birur29@gmail.com" class="trim nav__word">email</a></li>
         <li class="nav__desk"><a href="https://www.linkedin.com/in/sneha-k-birur/" class="trim nav__word" target="_blank" rel="noopener noreferrer">linkedIn</a></li>
@@ -50,10 +45,10 @@
       <!-- ============ HERO ============ -->
       <header class="cs__landing">
         <div class="cs__hero">
-          <h1 class="cs__title trim"> <span class="accent">Leading Norton’s First-Ever App</span>, bringing 127 years of brand legacy into the digital age.</h1>
+          <h1 class="cs__title trim"> <span class="accent">Leading Norton’s first-ever app</span>, bringing 127 years of brand legacy into the digital age.</h1>
           <div class="cs__side">
             <dl class="cs__facts">
-              <div><dt class="trim">Company &amp; Product</dt><dd class="trim"><span>Norton Motorcycle,
+              <div><dt class="trim">company &amp; product</dt><dd class="trim"><span>Norton Motorcycles,
 Norton Connect</span></dd></div>
               <div><dt class="trim">role</dt><dd class="trim"><span>Product Designer,</span><span> <br class="cs__deskBreak">leading UX from <br>kickoff to launch</span></dd></div>
               <div><dt class="trim">team</dt><dd class="trim"><span>Designers, PMs,</span><span> <br class="cs__deskBreak">developers and the <br>vehicle cluster team</span></dd></div>
@@ -61,8 +56,8 @@ Norton Connect</span></dd></div>
             </dl>
             <!-- Badges repeat here on phones only -->
             <div class="badges cs__heroPins">
-              <div class="ph badge" data-ph="1" role="img" aria-label="4x retention"><img class="ph__img" src="images/norton/1.png" alt="" draggable="false" loading="lazy"></div>
-              <div class="ph badge" data-ph="2" role="img" aria-label="+20% adoption"><img class="ph__img" src="images/norton/2.png" alt="" draggable="false" loading="lazy"></div>
+              <div class="ph badge" data-ph="1" role="img" aria-label="Norton Motorcycles logo"><img class="ph__img" src="images/norton/1.png" alt="" draggable="false" loading="lazy"></div>
+              <div class="ph badge" data-ph="2" aria-hidden="true"><img class="ph__img" src="images/norton/2.png" alt="" draggable="false" loading="lazy"></div>
             </div>
           </div>
         </div>
@@ -74,11 +69,11 @@ Norton Connect</span></dd></div>
         <section id="final" class="final" data-label="The final experience">
           <div class="final__cover">
             <div class="badges">
-              <div class="ph badge" data-ph="1" role="img" aria-label="4x retention"><img class="ph__img" src="images/norton/1.png" alt="" draggable="false" loading="lazy"></div>
-              <div class="ph badge" data-ph="2" role="img" aria-label="+20% adoption"><img class="ph__img" src="images/norton/2.png" alt="" draggable="false" loading="lazy"></div>
+              <div class="ph badge" data-ph="1" role="img" aria-label="Norton Motorcycles logo"><img class="ph__img" src="images/norton/1.png" alt="" draggable="false" loading="lazy"></div>
+              <div class="ph badge" data-ph="2" aria-hidden="true"><img class="ph__img" src="images/norton/2.png" alt="" draggable="false" loading="lazy"></div>
             </div>
             <div class="final__coverCard final__photoCard">
-              <div class="final__coverPhoto"><div class="ph ph--fill" data-ph="3"><img class="ph__img" src="images/norton/3.png" alt="" draggable="false" loading="lazy"></div></div>
+              <div class="final__coverPhoto"><div class="ph ph--fill" data-ph="3"><img class="ph__img" src="images/norton/3.jpg" alt="" draggable="false" loading="lazy"></div></div>
             </div>
             <div class="final__coverCard">
               <div class="final__coverPanel">
@@ -87,7 +82,7 @@ Norton Connect</span></dd></div>
             </div>
           </div>
 
-          <h2 class="chapter">The final experience</h2>
+          <h2 class="chapter trim">the final experience</h2>
 
           <div class="film" data-film>
             <div class="film__stage">
@@ -100,85 +95,64 @@ Norton Connect</span></dd></div>
           </div>
         </section>
 
-        <!-- ============ 2. METRICS ============ -->
-        <section id="metrics" class="cs__section" data-label="Impact">
-          <h2 class="chapter">Impact</h2>
-          <div class="row results">
-            <figure class="moment result">
-              <div class="result__top"><p class="result__number trim accent">570+</p><p class="big trim">screens designed</p></div>
-              <figcaption class="small quiet trim">handed off across 34 flows</figcaption>
-            </figure>
-            <figure class="moment result" style="--w:674">
-              <div class="result__top"><p class="result__number trim accent">3</p><p class="big trim">Motorcycle Models</p></div>
-              <figcaption class="small quiet trim">for which the digital connected experience was designed</figcaption>
-            </figure>
-            <figure class="moment result">
-              <div class="result__top"><p class="result__number trim accent">8+</p><p class="big trim">countries</p></div>
-              <figcaption class="small quiet trim">in Europe have active users</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <!-- ============ 3. WHY ============ -->
+        <!-- ============ 2. WHY ============ -->
         <section id="why" class="cs__section" data-label="Why was it needed?">
-          <h2 class="chapter">Why was it needed?</h2>
+          <h2 class="chapter trim">why was it needed?</h2>
           <div class="why__top">
             <div class="why__leadWrap">
-              <p class="eyebrow trim">WHY WAS THIS NEEDED?</p>
               <div class="big why__lead accent">
-                <p class="trim">Owning a Norton should feel special even when you're not riding it. We set out to make that connection last beyond the road.</p>
-    
+                <p class="trim">Owning a Norton should feel special even when you’re not riding it. We set out to make that connection last beyond the road.</p>
               </div>
             </div>
             <figure class="quote quote--narrow">
               <div class="quote__inner">
-                <blockquote class="big trim">Owners tell us it's simple. For a first release, that's exactly what we wanted to hear.</blockquote>
-                <figcaption class="quote__by trim">- Norton Manx R Product Owner</figcaption>
+                <blockquote class="big trim">“Owners tell us it’s simple. For a first release, that’s exactly what we wanted to hear.”</blockquote>
+                <figcaption class="quote__by trim">Norton Manx R product owner</figcaption>
               </div>
             </figure>
           </div>
         </section>
 
-        <!-- ============ 4. HOW ============ -->
+        <!-- ============ 3. HOW ============ -->
         <section id="how" class="cs__section" data-label="How I did it differently">
-          <h2 class="chapter">How I did it differently</h2>
+          <h2 class="chapter trim">how I did it differently</h2>
           <div class="how__top how__top--small">
             <div class="how__left">
-              <p class="big how__title trim accent">We designed for rich and ultra-rich riders who value their time above all.</p>
+              <p class="big how__title trim">We designed for <span style="white-space:nowrap">high-net-worth</span> riders who value their time above all.</p>
               <figure class="market" data-contents-stop>
                 <div class="ph market__skeleton" data-ph="30" data-cursor="Audience-led personas"><img class="ph__img" src="images/norton/30.png" alt="Personas" draggable="false" loading="lazy"></div>
-                <figcaption class="market__name trim">Personas</figcaption>
-                <p class="market__note trim">- Grounded in audience understanding and brand research, adapted to the project's timeline.</p>
+                <figcaption class="market__name trim">personas</figcaption>
+                <p class="market__note trim">Grounded in audience understanding and brand research, adapted to the project’s timeline.</p>
               </figure>
-              <p class="big how__oneLine trim accent">So we made the app simple &amp; efficient.</p>
+              <p class="big how__oneLine trim">So we made the app simple &amp; efficient.</p>
             </div>
             <div class="how__right">
               <figure class="market">
                 <div class="ph market__skeleton" data-ph="31" data-cursor="Simple, minimal, uncrowded"><img class="ph__img" src="images/norton/31.png" alt="Benchmarking" draggable="false" loading="lazy"></div>
-                <figcaption class="market__name trim">Benchmarking</figcaption>
+                <figcaption class="market__name trim">benchmarking</figcaption>
                 <p class="market__note trim">The best premium apps all feel simple, minimal and uncrowded.</p>
               </figure>
               <figure class="market">
-                <div class="ph market__skeleton" data-ph="32" data-cursor="Three key features"><img class="ph__img" src="images/norton/32.png" alt="Release scope" draggable="false" loading="lazy"></div>
-                <figcaption class="market__name trim">Release scope</figcaption>
+                <div class="ph market__skeleton" data-ph="32" data-cursor="Three key features"><img class="ph__img" src="images/norton/32.png" alt="User flows for onboarding, pairing and sending a destination" draggable="false" loading="lazy"></div>
+                <figcaption class="market__name trim">user flow</figcaption>
                 <p class="market__note trim">Brought the scope down to three key features first, with new ones to follow.</p>
               </figure>
             </div>
           </div>
           <div class="how__bottom">
             <div class="how__notes">
-              <p class="small quiet trim">Users would drop off if they couldn't see the value or found the app too complicated to use.</p>
+              <p class="small quiet trim">Users would drop off if they couldn’t see the value or found the app too complicated to use.</p>
               <p class="small quiet trim">The first release carries only what a new owner needs to start riding with the app.</p>
             </div>
             <p class="big trim accent">It had to feel like an extension of the motorcycle, in terms of experience and aesthetics.</p>
           </div>
         </section>
 
-        <!-- ============ 5. PROCESS ============ -->
+        <!-- ============ 4. PROCESS ============ -->
         <section id="process" class="cs__section" data-label="How we built it">
-          <h2 class="chapter">How we built it</h2>
+          <h2 class="chapter trim">how we built it</h2>
           <div class="build">
-            <p class="big build__title trim accent">We designed around the vehicle’s technology and capabilities, working with descriptions alone as the motorcycle was yet to be unveiled.</p>
+            <p class="big build__title trim">We designed around the vehicle’s technology and capabilities, working with descriptions alone as the motorcycle was yet to be unveiled.</p>
 
             <div class="build__row" style="--start:4;--span:4">
               <figure class="build__card" style="--a:1.549">
@@ -186,14 +160,14 @@ Norton Connect</span></dd></div>
                   <button type="button" class="cover-btn" data-open-image="" data-open-alt="Chats with the cluster team" aria-label="Open image: Chats with the cluster team"></button>
                   <div class="ph" data-ph="12" style="aspect-ratio:299/193"><img class="ph__img" src="images/norton/12.png" alt="" draggable="false" loading="lazy"></div>
                 </div>
-                <figcaption class="build__caption trim">Chats with the cluster team</figcaption>
+                <figcaption class="build__caption trim">Chats with the cluster team.</figcaption>
               </figure>
               <figure class="build__card" style="--a:2.083">
                 <div class="build__image" data-cursor="Designed from descriptions">
                   <button type="button" class="cover-btn" data-open-image="" data-open-alt="Designing with just a cluster screen UI &amp; vehicle description" aria-label="Open image: Designing with just a cluster screen UI &amp; vehicle description"></button>
                   <div class="ph" data-ph="13" style="aspect-ratio:402/193"><img class="ph__img" src="images/norton/13.png" alt="" draggable="false" loading="lazy"></div>
                 </div>
-                <figcaption class="build__caption trim">Designing with just a cluster screen UI &amp; vehicle description</figcaption>
+                <figcaption class="build__caption trim">Designing with just a cluster screen UI &amp; vehicle description.</figcaption>
               </figure>
             </div>
 
@@ -227,30 +201,118 @@ Norton Connect</span></dd></div>
                 <p class="trim">Every flow was checked against what the hardware could actually do.</p>
                 <p class="trim">Some models had limited connectivity, so pairing had to be manual every time. We worked with the cluster team to find the quickest path.</p>
               </div>
-              <p class="big build__end trim accent">The most interesting part was the discussions we had on the cluster's technology and inner workings.</p>
+              <p class="big build__end trim accent">The most interesting part was the discussions we had on the cluster’s technology and inner workings.</p>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ============ 6. HIGHLIGHTS ============ -->
+        <!-- ============ 5. HIGHLIGHTS ============ -->
         <section id="highlights" class="cs__section" data-label="Making, breaking &amp; testing">
-          <h2 class="chapter">Making,breaking & testing</h2>
+          <div class="hl__head">
+            <h2 class="hl__heading">
+              <span class="big accent trim">breaking down key moments of<br>making, breaking &amp; testing</span>
+            </h2>
+          </div>
           <div class="shots" data-contents-stop>
-            <div class="shots__pair">
-              <img class="shots__img" src="images/norton/18.png" width="1273" height="781" alt="Norton Connect onboarding: welcome, sign in and garage screens" draggable="false" loading="lazy">
-              <img class="shots__img" src="images/norton/19.png" width="1273" height="781" alt="Norton Connect navigation: map, search and route screens" draggable="false" loading="lazy">
+            <!-- Features: every picture is its own file in images/norton/features/. To change one, save the new picture over it with the same name.
+                 Close-ups are 1272 x 1074 px. Posters (1080 x 1920, transparent) show until the video plays. -->
+            <div class="features">
+              <article class="feature">
+                <div class="feature__stage">
+                  <img class="feature__poster" src="images/norton/features/home-poster.png" width="1080" height="1920" alt="Home screen" draggable="false" loading="lazy">
+                  <video class="feature__video" data-src="norton%20new%20videos/home.webm" muted loop playsinline preload="none" aria-label="Home screen walkthrough"></video>
+                </div>
+                <div class="feature__text">
+                  <h3 class="big trim">The motorcycle, before you reach it.</h3>
+                  <p class="small quiet trim">Range, mileage, ride mode and lock state sit on the first screen. Scroll down for live location, saved places and the last ride.</p>
+                </div>
+                <div class="feature__cards">
+                  <figure class="feature__card">
+                    <img class="feature__img" src="images/norton/features/home-1-warning.png" width="1272" height="1074" alt="Motorcycle with the engine and both tyres glowing red" draggable="false" loading="lazy">
+                    <figcaption class="small">Engine and tyre faults light up on the motorcycle itself.</figcaption>
+                  </figure>
+                  <figure class="feature__card">
+                    <img class="feature__img" src="images/norton/features/home-2-ride-modes.png" width="1272" height="1074" alt="Ride mode dial set to Road, with 108 km of range and 48 km/l mileage" draggable="false" loading="lazy">
+                    <figcaption class="small">Rain, Road or Sports, right at the top.</figcaption>
+                  </figure>
+                </div>
+              </article>
+              <article class="feature">
+                <div class="feature__stage">
+                  <img class="feature__poster" src="images/norton/features/locate-poster.png" width="1080" height="1920" alt="Locate and navigation" draggable="false" loading="lazy">
+                  <video class="feature__video" data-src="norton%20new%20videos/navigation.webm" muted loop playsinline preload="none" aria-label="Locate and navigation walkthrough"></video>
+                </div>
+                <div class="feature__text">
+                  <h3 class="big trim">Know the ride is possible before you start.</h3>
+                  <p class="small quiet trim">Search for a place, or pick a petrol station or service centre nearby. See the route, traffic and time before setting off.</p>
+                </div>
+                <div class="feature__cards">
+                  <figure class="feature__card">
+                    <img class="feature__img" src="images/norton/features/locate-1-route.png" width="1272" height="1074" alt="Map route around Hyde Park with traffic in amber and red" draggable="false" loading="lazy">
+                    <figcaption class="small">The route, with traffic marked on the way.</figcaption>
+                  </figure>
+                  <figure class="feature__card">
+                    <img class="feature__img" src="images/norton/features/locate-2-low-fuel.png" width="1272" height="1074" alt="Alert: you do not have enough fuel for this ride, with Add stop and Start buttons" draggable="false" loading="lazy">
+                    <figcaption class="small">Not enough fuel? Add a stop, right there.</figcaption>
+                  </figure>
+                </div>
+              </article>
+              <article class="feature">
+                <div class="feature__stage">
+                  <img class="feature__poster" src="images/norton/features/rides-poster.png" width="1080" height="1920" alt="Ride statistics" draggable="false" loading="lazy">
+                  <video class="feature__video" data-src="norton%20new%20videos/stats.webm" muted loop playsinline preload="none" aria-label="Ride statistics walkthrough"></video>
+                </div>
+                <div class="feature__text">
+                  <h3 class="big trim">Every ride, kept.</h3>
+                  <p class="small quiet trim">Distance, mileage and ride score come first, for any period. Open a single ride to see its route, duration and speed.</p>
+                </div>
+                <div class="feature__cards">
+                  <figure class="feature__card">
+                    <img class="feature__img" src="images/norton/features/rides-1-distance.png" width="1272" height="1074" alt="Bar chart of monthly distance split by Road, Rain and Sport" draggable="false" loading="lazy">
+                    <figcaption class="small">Distance by ride mode, month by month.</figcaption>
+                  </figure>
+                  <figure class="feature__card">
+                    <img class="feature__img" src="images/norton/features/rides-2-list.png" width="1272" height="1074" alt="List of saved rides, each with its route drawn on a map" draggable="false" loading="lazy">
+                    <figcaption class="small">Each ride, shown by its route.</figcaption>
+                  </figure>
+                </div>
+              </article>
             </div>
-            <img class="shots__img" src="images/norton/22.png" width="2647" height="3388" alt="Norton Connect App screen flow: home, ride statistics, ride details, profile, destination search, petrol stations and places of interest" draggable="false" loading="lazy">
+          </div>
+        </section>
+
+        <!-- ============ 6. METRICS ============ -->
+        <section id="metrics" class="cs__section" data-label="Impact">
+          <h2 class="chapter trim">impact</h2>
+          <div class="row results">
+            <figure class="moment result">
+              <div class="result__top"><p class="result__number trim accent">570+</p><p class="big trim">screens designed</p></div>
+              <figcaption class="small quiet trim">handed off across 34 flows</figcaption>
+            </figure>
+            <figure class="moment result" style="--w:674">
+              <div class="result__top"><p class="result__number trim accent">3</p><p class="big trim">motorcycle models</p></div>
+              <figcaption class="small quiet trim">for which the digital connected experience was designed</figcaption>
+            </figure>
+            <figure class="moment result">
+              <div class="result__top"><p class="result__number trim accent">8+</p><p class="big trim">countries</p></div>
+              <figcaption class="small quiet trim">across Europe and India have active users</figcaption>
+            </figure>
           </div>
         </section>
 
         <!-- ============ 7. NEXT STEPS ============ -->
         <section id="next" class="cs__section" data-label="Next steps">
-          <h2 class="chapter">Next steps</h2>
+          <h2 class="chapter trim">next steps</h2>
           <p class="big finding trim"><span class="accent">But we launched without in-depth user research or usage data. </span>That is the next job.</p>
-          <p class="big finding finding--offset trim">Run UAT with existing owners to understand their needs and use those insights to shape what comes next.</p>
-          <p class="big finding finding--thanks trim accent">Thank you!</p>
+          <p class="big finding finding--offset trim">Run user acceptance testing (UAT) with existing owners to understand their needs and use those insights to shape what comes next.</p>
+          <div class="outro">
+            <p class="big outro__thanks trim">Thank you!</p>
+            <a class="outro__next" href="conversational-ai-chatbot.html">
+              <span class="small quiet trim">next case study</span>
+              <span class="outro__name trim accent">Conversational AI Chatbot <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
         </section>
       </div>
     </article>
@@ -269,7 +331,7 @@ Norton Connect</span></dd></div>
     </div>
     <ul class="footer__group footer__links footer__right" data-link-group>
       <li><a href="index.html" class="footer__item"><span class="trim">home</span></a></li>
-      <li><a href="index.html#work" class="footer__item"><span class="trim">case study</span></a></li>
+      <li><a href="index.html#work" class="footer__item"><span class="trim">case studies</span></a></li>
       <li><a href="mailto:sneha.birur29@gmail.com" class="footer__item"><span class="trim">email</span></a></li>
       <li><a href="resume.pdf" class="footer__item" target="_blank" rel="noopener"><span class="trim">resume</span></a></li>
       <li><a href="https://www.linkedin.com/in/sneha-k-birur/" class="footer__item" target="_blank" rel="noopener noreferrer"><span class="trim">linkedIn</span></a></li>

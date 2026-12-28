@@ -1,11 +1,11 @@
 /* TVS case study: interactions
    - smooth scroll (Lenis)
-   - nav: hides on scroll down, returns with a bar on scroll up, phone menu, light / glitter mode
+   - nav: hides on scroll down, returns with a bar on scroll up, light / glitter mode
    - sticky chapter rail that follows the current chapter and folds into a rail over wide content
    - film: the walkthrough video plays while in view, click to pause or resume
    - looping skeleton wireframes (GSAP timelines) that play while visible
    - "Open" / "Close" cursor pill, image lightbox
-   - moment videos play while visible, footer clock & lines, scroll to top
+   - moment and feature videos play while visible, footer clock & lines, scroll to top
 */
 (() => {
   'use strict';
@@ -84,24 +84,6 @@
     update();
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', update);
-
-    /* phone menu */
-    const menu = $('.nav__menu');
-    const btn = $('.nav__menuButton');
-    const items = $$('.nav__menuItem');
-    const open = v => {
-      v ? menu.setAttribute('data-open', '') : menu.removeAttribute('data-open');
-      btn.setAttribute('aria-expanded', String(v));
-      items.forEach(a => a.tabIndex = v ? 0 : -1);
-    };
-    btn.addEventListener('click', () => open(!menu.hasAttribute('data-open')));
-    items.forEach(a => a.addEventListener('click', e => {
-      open(false);
-      if (a.getAttribute('href') === '#top') { e.preventDefault(); scrollToY(0); }
-    }));
-    document.addEventListener('pointerdown', e => { if (!menu.contains(e.target)) open(false); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
-    addEventListener('scroll', () => menu.hasAttribute('data-open') && open(false), { passive: true });
   })();
 
   /* ---------------- chapter rail ---------------- */
@@ -699,6 +681,46 @@
     v.addEventListener('loadeddata', () => v.classList.add('is-ready'), { once: true });
     if (reduced) { v.preload = 'metadata'; return; }
     new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause()).observe(v);
+  });
+
+  /* ---------------- feature videos ---------------- */
+  // same behaviour as the film above: each plays while visible, click / tap / Space pauses or resumes it.
+  // The still shows first, and the video only downloads once it comes near the screen
+  $$('.feature__video').forEach(v => {
+    if (!v.dataset.src) return;
+    const stage = v.parentElement;
+    let near = false, stopped = false;
+    const sync = () => {
+      if (near && !stopped) v.play().catch(() => {});
+      else v.pause();
+      stage.setAttribute('aria-label', `${stopped ? 'Play' : 'Pause'} video: ${v.getAttribute('aria-label')}`);
+    };
+    const toggle = () => { stopped = !stopped; sync(); };
+
+    v.addEventListener('playing', () => {
+      // the Norton phones have a transparent background; browsers that can't show it get a black stage instead of a visible box
+      if (!stage.matches('.feature__stage--panel, .feature__stage--film')) try {
+        const c = document.createElement('canvas');
+        c.width = 9; c.height = 16;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(v, 0, 0, 9, 16);
+        stage.classList.toggle('is-opaque', ctx.getImageData(0, 0, 1, 1).data[3] > 0);
+      } catch { /* can't read the frame (page opened as a file): leave the stage as it is */ }
+      stage.classList.add('is-ready');
+    }, { once: true });
+
+    stage.setAttribute('role', 'button');
+    stage.tabIndex = 0;
+    stage.addEventListener('click', toggle);
+    stage.addEventListener('keydown', e => {
+      if (e.key !== ' ' && e.key !== 'Enter') return;
+      e.preventDefault(); if (!e.repeat) toggle();
+    });
+    new IntersectionObserver(([e]) => {
+      near = e.isIntersecting;
+      if (near && !v.src) v.src = v.dataset.src;
+      sync();
+    }, { rootMargin: '200px 0px' }).observe(stage);
   });
 
   /* ---------------- scroll to top ---------------- */

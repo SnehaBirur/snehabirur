@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Conversational AI Chatbot · Sneha Birur</title>
   <meta name="description" content="How I helped TVS riders find a vehicle that fits their life, while generating ~1k leads and ~600 test rides a month.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Conversational AI Chatbot · Sneha Birur">
+  <meta property="og:description" content="How I helped TVS riders find a vehicle that fits their life, while generating ~1k leads and ~600 test rides a month.">
+  <meta property="og:image" content="https://snehabirur.vercel.app/images/share-chatbot.jpg">
+  <meta property="og:url" content="https://snehabirur.vercel.app/conversational-ai-chatbot.html">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="images/favicon.png" type="image/png" sizes="48x48">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" sizes="any">
@@ -14,6 +20,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <script src="page-transition.js"></script>
   <div class="pattern" aria-hidden="true"></div>
 
   <main>
@@ -26,18 +33,6 @@
           </a>
         </li>
       </ul>
-
-      <div class="nav__menu">
-        <button type="button" class="nav__menuButton" aria-expanded="false" aria-controls="nav-menu-list">
-          <span class="trim">menu</span>
-          <svg class="nav__caret" viewBox="0 0 256 256" aria-hidden="true" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
-        </button>
-        <ul id="nav-menu-list" class="nav__menuList">
-            <li><a href="mailto:sneha.birur29@gmail.com" class="trim nav__menuItem" tabindex="-1">email</a></li>
-          <li><a href="https://www.linkedin.com/in/sneha-k-birur/" class="trim nav__menuItem" tabindex="-1" target="_blank" rel="noopener noreferrer">linkedIn</a></li>
-          <li><a href="resume.pdf" class="trim nav__menuItem" tabindex="-1" target="_blank" rel="noopener">resume</a></li>
-        </ul>
-      </div>
 
       <ul class="nav__right">
         <li class="nav__desk"><a href="mailto:sneha.birur29@gmail.com" class="trim nav__word">email</a></li>
@@ -55,13 +50,13 @@
             <dl class="cs__facts">
               <div><dt class="trim">product &amp; industry</dt><dd class="trim"><span>TVS Motor Company</span></dd></div>
               <div><dt class="trim">role &amp; team</dt><dd class="trim"><span>Product Designer,</span><span> <br class="cs__deskBreak">with PM &amp; engineers.</span></dd></div>
-              <div><dt class="trim">markets</dt><dd class="trim"><span>India, in 7</span><span> <br class="cs__deskBreak">languages</span></dd></div>
+              <div><dt class="trim">markets</dt><dd class="trim"><span>India, in 9</span><span> <br class="cs__deskBreak">languages</span></dd></div>
               <div><dt class="trim">platform</dt><dd class="trim"><span>Chatbot widget</span><span> <br class="cs__deskBreak">on the website</span></dd></div>
             </dl>
             <!-- Badges repeat here on phones only -->
             <div class="badges cs__heroPins">
-              <div class="ph badge" data-ph="1" role="img" aria-label="4x retention"><img class="ph__img" src="images/1.png" alt="" draggable="false" loading="lazy"></div>
-              <div class="ph badge" data-ph="2" role="img" aria-label="+20% adoption"><img class="ph__img" src="images/2.png" alt="" draggable="false" loading="lazy"></div>
+              <div class="ph badge" data-ph="1" role="img" aria-label="TVS Motor Company logo"><img class="ph__img" src="images/1.png" alt="" draggable="false" loading="lazy"></div>
+              <div class="ph badge" data-ph="2" aria-hidden="true"><img class="ph__img" src="images/2.png" alt="" draggable="false" loading="lazy"></div>
             </div>
           </div>
         </div>
@@ -73,8 +68,8 @@
         <section id="final" class="final" data-label="The final experience">
           <div class="final__cover">
             <div class="badges">
-              <div class="ph badge" data-ph="1" role="img" aria-label="4x retention"><img class="ph__img" src="images/1.png" alt="" draggable="false" loading="lazy"></div>
-              <div class="ph badge" data-ph="2" role="img" aria-label="+20% adoption"><img class="ph__img" src="images/2.png" alt="" draggable="false" loading="lazy"></div>
+              <div class="ph badge" data-ph="1" role="img" aria-label="TVS Motor Company logo"><img class="ph__img" src="images/1.png" alt="" draggable="false" loading="lazy"></div>
+              <div class="ph badge" data-ph="2" aria-hidden="true"><img class="ph__img" src="images/2.png" alt="" draggable="false" loading="lazy"></div>
             </div>
             <div class="final__coverCard final__photoCard">
               <div class="final__coverPhoto"><div class="ph ph--fill" data-ph="3"><img class="ph__img" src="images/3.png" alt="" draggable="false" loading="lazy"></div></div>
@@ -86,14 +81,14 @@
             </div>
           </div>
 
-          <h2 class="chapter">The final experience</h2>
+          <h2 class="chapter trim">the final experience</h2>
 
           <div class="film" data-film>
             <div class="film__stage">
               <div class="film__player">
                 <!-- TODO video: put the walkthrough video's URL in data-src (and a poster) and it will play over the image below. -->
-                <video class="film__video" data-src="" muted loop playsinline preload="none" aria-label="The chatbot, playing through on the TVS website"></video>
-                <div class="ph ph--fill film__ph" data-ph="5"><img class="ph__img" src="images/5.png" alt="" draggable="false" loading="lazy"></div>
+                <video class="film__video" data-src="images/5.mp4" muted loop playsinline preload="none" aria-label="TVS chatbot walkthrough"></video>
+                <div class="ph ph--fill film__ph" data-ph="5"><img class="ph__img" src="images/5-poster-small.jpg" alt="" draggable="false" loading="lazy"></div>
               </div>
             </div>
           </div>
@@ -101,48 +96,47 @@
 
         <!-- ============ 2. WHY ============ -->
         <section id="why" class="cs__section" data-label="Why was it needed?">
-          <h2 class="chapter">Why was it needed?</h2>
+          <h2 class="chapter trim">why was it needed?</h2>
           <div class="why__top">
             <div class="why__leadWrap">
-              <p class="eyebrow trim">What was happening? And what did we do?</p>
               <div class="big why__lead accent">
                 <p class="trim">Discoverability on the current website was hard.</p>
-                <p class="trim">A full website revamp is underway, but the chatbot bridges the gap now and carries forward to the new site.</p>
               </div>
             </div>
             <figure class="quote quote--narrow">
               <div class="quote__inner">
-                <blockquote class="big trim">I kept clicking through the site and still couldn't tell the differences between the variants.</blockquote>
-                <figcaption class="quote__by trim">- Corporate Professional, Delhi</figcaption>
+                <blockquote class="big trim">“I kept clicking through the site and still couldn’t tell the differences between the variants.”</blockquote>
+                <figcaption class="quote__by trim">Corporate professional, Delhi</figcaption>
               </div>
             </figure>
           </div>
           <div class="why__bottom" data-contents-stop>
             <div class="small quiet why__notes">
               <p class="trim">A website can’t convey how a bike feels or fits your body. Finding the right match for your build, lifestyle and budget was a slow, tedious process.</p>
-              <p class="trim">TVS offers a vast range of vehicles and variants, each with distinct service, RSA, AMC and connectivity plans, catering to different customer needs and challenges.</p>
+              <p class="trim">TVS offers a vast range of vehicles and variants, each with distinct service, roadside assistance (RSA), annual maintenance contract (AMC) and connectivity plans, catering to different customer needs and challenges.</p>
             </div>
             <figure class="quote quote--wide">
               <div class="quote__inner">
-                <blockquote class="big trim">High call rates for information and solutions that are already on the website.</blockquote>
-                <figcaption class="quote__by trim">- Customer Support Data, 2025</figcaption>
+                <p class="big trim">Call rates were high for information and solutions already on the website.</p>
+                <figcaption class="quote__by trim">Customer support data, 2025</figcaption>
               </div>
             </figure>
           </div>
+          <p class="big why__close trim">A full website revamp is underway, but the chatbot bridges the gap now and carries forward to the new site.</p>
         </section>
 
         <!-- ============ 3. HOW ============ -->
         <section id="how" class="cs__section" data-label="How I did it differently">
-          <h2 class="chapter">How I did it differently</h2>
-          <div class="how__top">
+          <h2 class="chapter trim">how I did it differently</h2>
+          <div class="how__top how__top--compact">
             <div class="how__left">
-              <p class="big how__title trim accent">We could have fixed one problem at a time</p>
+              <p class="big how__title trim">We could have fixed one problem at a time.</p>
               <figure class="market" data-contents-stop>
                 <div class="sk market__skeleton" data-scene="checklist" data-cursor="Interest fades fast" aria-hidden="true"><div class="sk__stage"></div></div>
-                <figcaption class="market__name trim">Lead forms</figcaption>
+                <figcaption class="market__name trim">lead forms</figcaption>
                 <p class="market__note trim">Every lead needs a callback, and interest fades before the call.</p>
               </figure>
-              <p class="big how__oneLine trim accent">But that just didn’t feel right.</p>
+              <p class="big how__oneLine trim">But that just didn’t feel right.</p>
             </div>
             <div class="how__right">
               <figure class="market">
@@ -152,14 +146,14 @@
               </figure>
               <figure class="market">
                 <div class="sk market__skeleton" data-scene="modals" data-cursor="Time consuming" aria-hidden="true"><div class="sk__stage"></div></div>
-                <figcaption class="market__name trim">One fix per problem</figcaption>
+                <figcaption class="market__name trim">one fix per problem</figcaption>
                 <p class="market__note trim">A whole website redesign, which was already happening under the new brand guidelines.</p>
               </figure>
             </div>
           </div>
           <div class="how__bottom">
             <div class="how__notes">
-              <p class="small quiet trim">People don't need another page to scroll through. They need a friend to show them around and help them instantly.</p>
+              <p class="small quiet trim">People don’t need another page to scroll through. They need a friend to show them around and help them instantly.</p>
               <p class="small quiet trim">All you need to do is ask.</p>
             </div>
             <p class="big trim accent">Instead, we built a conversational experience that answers, guides and converts when customer interest is at its peak.</p>
@@ -168,9 +162,9 @@
 
         <!-- ============ 4. PROCESS ============ -->
         <section id="process" class="cs__section" data-label="How we built it">
-          <h2 class="chapter">How we built it</h2>
+          <h2 class="chapter trim">how we built it</h2>
           <div class="build">
-            <p class="big build__title trim accent">The work ran through 5 stages: benchmark, research, dev constraints, flows, then the recommender and its testing.</p>
+            <p class="big build__title trim">The work ran through 5 stages: benchmarking, research, icon exploration, components, then one design system.</p>
 
             <div class="build__row" style="--start:4;--span:4">
               <figure class="build__card" style="--a:1.549">
@@ -178,41 +172,41 @@
                   <button type="button" class="cover-btn" data-open-image="" data-open-alt="13 chatbots, 13 patterns, side by side" aria-label="Open image: 13 chatbots, 13 patterns, side by side"></button>
                   <div class="ph" data-ph="12" style="aspect-ratio:299/193"><img class="ph__img" src="images/12.png" alt="" draggable="false" loading="lazy"></div>
                 </div>
-                <figcaption class="build__caption trim">13 chatbots, 13 patterns, side by side</figcaption>
+                <figcaption class="build__caption trim">13 chatbots, 13 patterns, side by side.</figcaption>
               </figure>
               <figure class="build__card" style="--a:2.083">
                 <div class="build__image" data-cursor="All research">
-                  <button type="button" class="cover-btn" data-open-image="" data-open-alt="All research" aria-label="Open image: all research"></button>
+                  <button type="button" class="cover-btn" data-open-image="" data-open-alt="Research papers and chatbot outcomes" aria-label="Open image: research papers and chatbot outcomes"></button>
                   <div class="ph" data-ph="13" style="aspect-ratio:402/193"><img class="ph__img" src="images/13.png" alt="" draggable="false" loading="lazy"></div>
                 </div>
-                <figcaption class="build__caption trim">Research papers & other compnay chatbot outcomes</figcaption>
+                <figcaption class="build__caption trim">Research papers &amp; other company chatbot outcomes.</figcaption>
               </figure>
             </div>
 
             <div class="build__row" style="--start:2;--span:6">
               <figure class="build__card" style="--a:2.544">
                 <div class="build__image" data-cursor="Icon exploration">
-                  <button type="button" class="cover-btn" data-open-image="" data-open-alt="Three flow directions, one kept" aria-label="Open image: three flow directions, one kept"></button>
+                  <button type="button" class="cover-btn" data-open-image="" data-open-alt="Chat icon explorations" aria-label="Open image: chat icon explorations"></button>
                   <div class="ph" data-ph="14" style="aspect-ratio:659/259"><img class="ph__img" src="images/14.png" alt="" draggable="false" loading="lazy"></div>
                 </div>
-                <figcaption class="build__caption trim">Icon exploration directions</figcaption>
+                <figcaption class="build__caption trim">Icon exploration directions.</figcaption>
               </figure>
               <figure class="build__card" style="--a:1.900">
                 <div class="build__image" data-cursor="Precise components">
-                  <button type="button" class="cover-btn" data-open-image="" data-open-alt="Every chat part, rebuilt" aria-label="Open image: every chat part, rebuilt"></button>
+                  <button type="button" class="cover-btn" data-open-image="" data-open-alt="Chat button states with exact sizes" aria-label="Open image: chat button states with exact sizes"></button>
                   <div class="ph" data-ph="15" style="aspect-ratio:492/259"><img class="ph__img" src="images/15.png" alt="" draggable="false" loading="lazy"></div>
                 </div>
-                <figcaption class="build__caption trim">Every element built with precision</figcaption>
+                <figcaption class="build__caption trim">Every element built with precision.</figcaption>
               </figure>
             </div>
 
             <div class="build__row build__row--last" style="--start:0;--span:4" data-contents-stop>
               <figure class="build__card" style="--a:1.481">
-                <div class="build__image" data-cursor="Design System">
-                  <button type="button" class="cover-btn" data-open-image="" data-open-alt="Five verdicts, from Ideal to Poor fit" aria-label="Open image: five verdicts, from Ideal to Poor fit"></button>
+                <div class="build__image" data-cursor="Design system">
+                  <button type="button" class="cover-btn" data-open-image="" data-open-alt="Chatbot design system" aria-label="Open image: chatbot design system"></button>
                   <div class="ph" data-ph="16" style="aspect-ratio:800/541"><img class="ph__img" src="images/16.png" alt="" draggable="false" loading="lazy"></div>
                 </div>
-                <figcaption class="build__caption trim">The whole grail, that is the Design System</figcaption>
+                <figcaption class="build__caption trim">The holy grail: our design system.</figcaption>
               </figure>
               <div class="build__aside">
               <div class="small quiet build__note">
@@ -228,46 +222,124 @@
 
         <!-- ============ 5. HIGHLIGHTS ============ -->
         <section id="highlights" class="cs__section" data-label="Making, breaking &amp; testing">
-          <h2 class="chapter">Making,breaking <br> & testing</h2>
           <div class="hl__head">
-            <h3 class="hl__heading">
-              <span class="eyebrow trim">Breaking down key moments of</span>
-              <span class="big accent trim">making, breaking &amp; testing</span>
-            </h3>
+            <h2 class="hl__heading">
+              <span class="big accent trim">breaking down key moments of<br>making, breaking &amp; testing</span>
+            </h2>
             <div class="small quiet hl__test">
-              <p class="trim">I ran an A/B test with the Analytics team and PM across 350+ users before launch.</p>
-              <p class="trim">We tested two groups: recent buyers, to validate whether recommendations matched their purchases, and dealership visitors, to see if they remained interested in the recommended vehicle after experiencing it in person.</p>
+              <p class="trim">I ran A/B tests with the analytics team and PM across 350+ users before launch, trying multiple versions and making changes along the way.</p>
+              <p class="trim">We tested with two groups: recent buyers, to validate whether recommendations matched their purchases, and dealership visitors, to see if they remained interested in the recommended vehicle after experiencing it in person.</p>
             </div>
           </div>
 
           <div class="shots" data-contents-stop>
-            <img class="shots__img" src="images/22.png" width="2647" height="3388" alt="Chatbot screens highlighting hidden interactions users had never done anywhere else" draggable="false" loading="lazy">
+            <!-- Every picture below is its own file in images/chatbot/features/. To change one, save the new picture over the old
+                 file with the same name. Close-ups: 1272 x 1074 px. Posters (the still shown until the video starts) match their
+                 video: 540 x 960 px, and 1280 x 720 px for the breakdown. The videos play from the "chatbot new video" folder. -->
+            <article class="featureFilm">
+              <div class="feature__text">
+                <h3 class="big trim">Every control, one at a time.</h3>
+                <p class="small quiet trim">Quick questions, languages, emojis, attachments and voice all sit on the first screen. Nothing to learn before asking.</p>
+              </div>
+              <div class="feature__stage feature__stage--film">
+                <img class="feature__poster" src="images/chatbot/features/breakdown-poster.png" width="1280" height="720" alt="Chat window with its quick suggestions pulled out and labelled" draggable="false" loading="lazy">
+                <video class="feature__video" data-src="chatbot%20new%20video/ui-breakdown-preview.mp4" muted loop playsinline preload="none" aria-label="Chat window controls walkthrough"></video>
+              </div>
+            </article>
+            <div class="features">
+              <article class="feature">
+                <div class="feature__stage feature__stage--panel">
+                  <img class="feature__poster" src="images/chatbot/features/fit-poster.png" width="540" height="960" alt="Bike fit check" draggable="false" loading="lazy">
+                  <video class="feature__video" data-src="chatbot%20new%20video/fit-check-preview.mp4" muted loop playsinline preload="none" aria-label="Bike fit check walkthrough"></video>
+                </div>
+                <div class="feature__text">
+                  <h3 class="big trim">Does this bike fit me?</h3>
+                  <p class="small quiet trim">Set your height and weight on two sliders. The chat scores the match and explains it in plain words.</p>
+                </div>
+                <div class="feature__cards">
+                  <figure class="feature__card">
+                    <img class="feature__img" src="images/chatbot/features/fit-1-score.png" width="1272" height="1074" alt="Fit report for the Apache RTR 180: good fit, 84 out of 100, with seat height and weight handling scores" draggable="false" loading="lazy">
+                    <figcaption class="small">A score out of 100, with the reason behind it.</figcaption>
+                  </figure>
+                  <figure class="feature__card">
+                    <img class="feature__img" src="images/chatbot/features/fit-2-next-steps.png" width="1272" height="1074" alt="Buttons after the fit report: Check Price, Locate Nearby Dealers, Book Test Ride, Check Again" draggable="false" loading="lazy">
+                    <figcaption class="small">A good fit leads straight to a test ride.</figcaption>
+                  </figure>
+                </div>
+              </article>
+              <article class="feature">
+                <div class="feature__stage feature__stage--panel">
+                  <img class="feature__poster" src="images/chatbot/features/language-poster.png" width="540" height="960" alt="Changing language" draggable="false" loading="lazy">
+                  <video class="feature__video" data-src="chatbot%20new%20video/language-preview.mp4" muted loop playsinline preload="none" aria-label="Changing language walkthrough"></video>
+                </div>
+                <div class="feature__text">
+                  <h3 class="big trim">Ask in your own language.</h3>
+                  <p class="small quiet trim">One tap on the first screen changes it. The greeting, the suggestions and the input all switch together.</p>
+                </div>
+                <div class="feature__cards">
+                  <figure class="feature__card">
+                    <img class="feature__img" src="images/chatbot/features/language-1-drawer.png" width="1272" height="1074" alt="Language drawer with English, Hindi, Tamil, Telugu, Bengali, Kannada, French, German and Spanish" draggable="false" loading="lazy">
+                    <figcaption class="small">Indian and European languages, in one drawer.</figcaption>
+                  </figure>
+                  <figure class="feature__card">
+                    <img class="feature__img" src="images/chatbot/features/language-2-kannada.png" width="1272" height="1074" alt="First screen of the chat in Kannada" draggable="false" loading="lazy">
+                    <figcaption class="small">The whole first screen, now in Kannada.</figcaption>
+                  </figure>
+                </div>
+              </article>
+              <article class="feature">
+                <div class="feature__stage feature__stage--panel">
+                  <img class="feature__poster" src="images/chatbot/features/resume-poster.png" width="540" height="960" alt="Resuming a chat" draggable="false" loading="lazy">
+                  <video class="feature__video" data-src="chatbot%20new%20video/resume-preview.mp4" muted loop playsinline preload="none" aria-label="Resuming a chat walkthrough"></video>
+                </div>
+                <div class="feature__text">
+                  <h3 class="big trim">Pick up where you left off.</h3>
+                  <p class="small quiet trim">An unfinished chat waits on the first screen. Older ones stay in Recent Chats for 15 days.</p>
+                </div>
+                <div class="feature__cards">
+                  <figure class="feature__card">
+                    <img class="feature__img" src="images/chatbot/features/resume-1-continue.png" width="1272" height="1074" alt="First screen with a Continue Chat card from one day ago" draggable="false" loading="lazy">
+                    <figcaption class="small">Yesterday’s chat, one tap away.</figcaption>
+                  </figure>
+                  <figure class="feature__card">
+                    <img class="feature__img" src="images/chatbot/features/resume-2-recent-chats.png" width="1272" height="1074" alt="Recent Chats list with one open and one closed chat" draggable="false" loading="lazy">
+                    <figcaption class="small">Open and closed chats, kept in one list.</figcaption>
+                  </figure>
+                </div>
+              </article>
+            </div>
           </div>
         </section>
 
         <!-- ============ 6. IMPACT ============ -->
         <section id="impact" class="cs__section" data-label="Testing &amp; Impact">
-          <h2 class="chapter">Testing &amp; Impact</h2>
+          <h2 class="chapter trim">testing &amp; impact</h2>
           <div class="impact__top">
-            <h3 class="big impact__question trim accent">Did one conversation replace the scroll?</h3>
+            <h3 class="big impact__question trim">Did one conversation replace the scroll?</h3>
           </div>
           <div class="row results">
             <figure class="moment result">
               <div class="result__top"><p class="result__number trim accent">~1,000</p><p class="big trim">leads a month</p></div>
-              <figcaption class="small quiet trim">Captured in the chat, while interest is high</figcaption>
+              <figcaption class="small quiet trim">captured in the chat, while interest is high</figcaption>
             </figure>
             <figure class="moment result" style="--w:674">
               <div class="result__top"><p class="result__number trim accent">~600</p><p class="big trim">test rides a month</p></div>
-              <figcaption class="small quiet trim">Booked straight from an answer or a fit report</figcaption>
+              <figcaption class="small quiet trim">booked straight from an answer or a fit report</figcaption>
             </figure>
             <figure class="moment result">
               <div class="result__top"><p class="result__number trim accent">78.5%</p><p class="big trim">recommender acceptance</p></div>
-              <figcaption class="small quiet trim">Post-testing across India</figcaption>
+              <figcaption class="small quiet trim">post-testing across India</figcaption>
             </figure>
           </div>
-          <p class="big finding trim"><span class="accent">But 21.5% did not accept the recommendation, </span>the questionnaire and recommendation system were still a problem.</p>
-          <p class="big finding finding--offset trim"><span class="accent">The next step, </span>the chatbot will extend to the new TVS website with richer conversational answers and in-chat bookings for test rides, servicing and RSA. We're also exploring bringing the experience to the TVS app through voice assistance.</p>
-          <p class="big finding finding--thanks trim accent">Thank you!</p>
+          <p class="big finding trim">But 21.5% did not accept the recommendation. The questionnaire and recommendation system were still a problem.</p>
+          <p class="big finding finding--offset trim">Next, the chatbot will extend to the new TVS website with richer conversational answers and in-chat bookings for test rides, servicing and RSA. We’re also exploring bringing the experience to the TVS app through voice assistance.</p>
+          <div class="outro">
+            <p class="big outro__thanks trim">Thank you!</p>
+            <a class="outro__next" href="norton-connect-app.html">
+              <span class="small quiet trim">next case study</span>
+              <span class="outro__name trim accent">Norton Connect App <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
         </section>
       </div>
     </article>
@@ -286,7 +358,7 @@
     </div>
     <ul class="footer__group footer__links footer__right" data-link-group>
       <li><a href="index.html" class="footer__item"><span class="trim">home</span></a></li>
-      <li><a href="index.html#work" class="footer__item"><span class="trim">case study</span></a></li>
+      <li><a href="index.html#work" class="footer__item"><span class="trim">case studies</span></a></li>
       <li><a href="mailto:sneha.birur29@gmail.com" class="footer__item"><span class="trim">email</span></a></li>
       <li><a href="resume.pdf" class="footer__item" target="_blank" rel="noopener"><span class="trim">resume</span></a></li>
       <li><a href="https://www.linkedin.com/in/sneha-k-birur/" class="footer__item" target="_blank" rel="noopener noreferrer"><span class="trim">linkedIn</span></a></li>
