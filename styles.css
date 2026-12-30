@@ -49,7 +49,7 @@
   --rail-line-open: 15;
   --rail-time: .5;
   --tile-fade: .5;
-  --result-size: 186;
+  --result-size: 150;
 
   /* cursor pill */
   --cursor-text: 24;
@@ -547,7 +547,7 @@ a:hover > .nav__badge .nav__badgeShape { transform: rotate(90deg); }
 .feature__cards { grid-area: cards; align-self: end; display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 24); }
 .feature__card { display: flex; flex-direction: column; background: #121212; color: #fff; }
 .feature__img { display: block; width: 100%; height: auto; aspect-ratio: 1272 / 1074; object-fit: cover; }
-.feature__card figcaption { min-height: calc(2lh + var(--u) * 42); padding: 0 calc(var(--u) * 49) calc(var(--u) * 42); text-wrap: balance; }
+.feature__card figcaption { min-height: calc(2lh + var(--u) * 42); padding: 0 calc(var(--u) * 49) calc(var(--u) * 42); color: #ffffff8c; text-wrap: balance; }
 .hl__head + .shots { margin-top: calc(var(--u) * 180); }   /* space between the heading and the image below it */
 .hl__head { position: relative; margin-left: var(--right); display: grid; grid-template-columns: calc(var(--u) * 1000) calc(var(--u) * 800); column-gap: calc(var(--u) * 100); align-items: start; }
 .hl__heading { display: flex; flex-direction: column; gap: calc(var(--u) * 34); width: calc(var(--u) * 950); font-weight: 300; }
@@ -587,10 +587,10 @@ a:hover > .nav__badge .nav__badgeShape { transform: rotate(90deg); }
 .impact__top { position: relative; padding-left: var(--right); }
 .impact__question { width: calc(var(--u) * 474); font-weight: 300; }
 .chapter + .results { margin-top: 0; }
-.results { --h: 614; gap: calc(var(--u) * 19); margin: calc(var(--u) * 90) 0 0 var(--right); }
-.result { display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--u) * 60); }
+.results { gap: calc(var(--u) * 19); margin: calc(var(--u) * 72) 0 0 var(--right); }
+.result { display: flex; flex-direction: column; justify-content: space-between; gap: calc(var(--u) * 48); height: auto; min-height: calc(var(--u) * 490); padding: calc(var(--u) * 50); }
 .result { --w: 684; }
-.result__top { display: flex; flex-direction: column; gap: calc(var(--u) * 44); }
+.result__top { display: flex; flex-direction: column; gap: calc(var(--u) * 32); }
 .result__number { font-size: calc(var(--u) * var(--result-size)); line-height: 1; letter-spacing: 0; }
 .finding { width: calc(var(--u) * 860); margin: calc(var(--u) * 268) 0 0 var(--right); }
 .finding--offset { width: calc(var(--u) * 1040); margin: calc(var(--u) * 48) 0 0 calc(var(--u) * 1296); }
@@ -929,6 +929,9 @@ a:hover > .nav__badge .nav__badgeShape { transform: rotate(90deg); }
 /* same grey as --card, but see-through so the folds carry on behind it */
 @media (hover: hover) and (min-width: 1101px), (hover: hover) and (min-width: 701px) and (orientation: landscape) {
   :root:not([data-glitter="off"]) .quote { background: #ffffff12; }
+  /* the text boxes grow a little under the cursor; !important keeps it smooth with Reduce Motion on, where it would jump */
+  .quote { transition: background-color .4s, scale .6s cubic-bezier(.16, 1, .3, 1) !important; }
+  .quote:hover { scale: 1.04; }
 }
 /* at the very top the nav lets the pattern through; its solid bar still appears on scroll up */
 .nav:not([data-compact])::before { opacity: 0; }

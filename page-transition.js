@@ -1,15 +1,17 @@
-/* Pixel transition between the homepage and the case studies (and from one case study to the next).
-   Click: a few blobs of squares, in the colours of that case study's cover, pop up while the page dips to black.
-   Next page: starts under the same blobs and is there almost at once behind them, as they shrink away.
-   Load it as the first thing inside <body>, so the blobs are there before the new page is painted.
+/* Pixel transition into a case study (from the homepage or from the other case study).
+   Click: squares like the ones around the homepage photos (same size, same grid, colours of that cover) rush in from
+   the left and the right in loose, flowing shapes, while the open middle eases to black. Before the two sides meet, the
+   next page is there: the black lifts and the squares melt away where they are, in soft clusters. No hard cuts anywhere.
+   Load it as the first thing inside <body>, so the squares are there before the new page is painted.
    Runs with Reduce Motion on as well, by choice. */
 (() => {
   'use strict';
-  const LEAVE = 170, ARRIVE = 320;            // ms
-  const BLOBS = 9, PHONE_BLOBS = 6;           // one sits where you clicked, the rest are spread over the window
-  const COLS = 62, PHONE_COLS = 23;           // same grid as the homepage
-  const GROW = .4;                            // share of the time one square takes to grow or shrink
-  const ACCENT = '#f8d24f', KEY = 'pixel-open';
+  const RUSH = 290;                    // ms the squares come in for
+  const REACH = .74;                   // the furthest they ever get, on a slow connection: 1 would be a full window
+  const MELT = 340;                    // ms in which they melt away and the page comes up
+  const EDGE = .24;                    // softness of the incoming edge
+  const COLS = 62, PHONE_COLS = 23;    // same grid as the homepage
+  const GOLD = '#f8d24f', KEY = 'pixel-open';
   // images/28.jpg and images/29.jpg boiled down to 62 x 42 colours (r, g, b per square); redo these when a cover changes
   const W0 = 62, H0 = 42, COVERS = {
     'conversational-ai-chatbot': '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ADpyADpyADlwICc5ERckNUJdPVN4FCxTDR0uJjNBoqq5/////f3+/f3+/f3+/f3+/f3+/f3+/v3+/v7+//7/293dSFNSKzQ2NTE0UEI+XU5FkHlYhWQ9UCUNPRoNSyMVVywZUiYOUSULNBsMSDMjXkIpRzAdQTAkNykgOiwlTUE4QjgwRDkxRTkzKyEdIRYUFgwFAgICRUNES0lKUE1NNTpCC0F2LGCSK16PKFyQRGV3HE56CkR/CkV+DkeABUF8ADx3HzFGIC1EPDVQclBwOz1QKx4eODpGo6q8////////////////////////////////////////293dSFFNKzI0LiYnUEE8XU5Fd1k+WjIYQhwLSSYWYTchTyQQRBwHQxwHMxgJMB0WUDwtblo/aVU+QS4jSDYvSz01NCkiSj83PjQuJhsZIBMMEQkDAQECLC0vMzQ3PTw/LjU/B0J7JV6VIVqRJV2UI1yUJl6VJV2UIVqSL2SZCEiFADp6IDJGKi82BhYcFhgjIB0jWzk6PSMnop2i////////////////////////////////////////2tzcRE1IKi8wMCkrW0pEZ1VHUjQhOhoLOx8VYDokYjYeTiIPQhoFOBQELRIFLBkSOSQdUTsvYEs2SzcqU0AzQjQqMicgRDkzKyIeIRcVFQsJAgEABQQEQD9ESEdKT0xOLjZBUnqfnbTJmbDGmrHHn7fNoLfNoLfNmbLJkKvElrDHcpe4HTFCLzQ1KjEzJzE2MTQ3Uy0yWzo9s6ao////////////////////////////////////////2NnZNjs5IiUnMioqU0c+S0A1QTAkTzAZVTIUdE0pbUEiTSEPRBsILw8DJQwCJhQMNB8XQCkhQiwiSzYodGFFQjUlOS0lPzMrJBoZIBYVEwkIAAAAEAoITUpOUk9SVVFTT1BU3eHl+fn68/T29PX3/f3//Pz//v7/////9vn79/n78vb5WVpfVE5OWFJTVVBRU1FSNy4zPyMssqeq////////////////////////////////////////19fYMTU1HyIlNTEvZFhKb2NQYEw8Qh8VVzYckmcxe08kQRkKQBoJKQ0BHggAHQoDJxQMNiAWPigdRC4maldBKh0UVUY1Oi8jIhkYIhcWDwYEAgABFw0JUk5SUk9RT01OV1VW7+7u5u334en14Oj03ufz3ufz7PH4////////////////Tk1OFxcZJCQlJiYnIyMkHR4eAQcJlZeY////////////////////////////////////////1NXVISYmEhcaR0I7gXRehHdeindbiFIzSyERa1A6kXNNTS8dLw0BJQsBGwQBGQQBHAoDMR0TQCogTTgtOCkgIRcSQDMnMCUeKh8eGw8OCwMCCQMCJRYRgoCCiIaIiIaHc3Jz6urr5+734en04en04Ojz4+r1+vv+////////////+/v7d3d4bnBxcXJzcHJzcHJycHJzbnBww8TE//////////////////////////////7///7/////5OTld3t7S05RKiYncWRSf3BbhHZcjXJVhUgoUi0feWtcmIFnSy0eHgYCFAAAEgEAEgQAKBUMNiAXPyshFw0KKyIePDAoPTElGhQTFQ8PAgAAEggHMx4c9fX1////////u7q75eXm5+724eny4unx4enx3ufw5Ov0/f3/////////9fX1ubi6//////////////////////////////3+//v9/vv9/fv8/Pr8+vn9+Pj99/j99/j9+fr++/v9////pqeqIR4eUkg+e21YgXFYh3RXkG5NeDwhVjovj2ZFlGQ6VjEcGQYDGQgHJBAKLBQIPCAPPSIRHw0FKxgQJhgSIRcTGBENGBISCwcHFgwIIhEN3t7e6urq9fX1t7e35eXm6vD24enx4+ry4Ojw9vj8////////////////9fX1trW2////////////////////////+/f4+/X1+vT1+fT29/P19fL28vH37vD37O/37PD47PH47vL4////oKGlMCkidGZRdGVRf25Wg3BVi3NRg2dIZ0Irj1cte0EdZDcaKg8EKhIJOhwPOBkLOBkKOBoIKRIFIg4EHgsDGgkCFQgDDgQDDgQDIhMMHRIM0dHR+/v7////tra25ubm/v7+/f39/f39/f3+/f3+/v7+/v7+/v7+/v7+9fX1r66v////////////////////////+PHy7+3v8/P07/Dx8vP0////////////////////9ff24+n1////oKKmOi4hZE8zeWtUcGJNgnBWhnFTjXFQf1w7mGc3fEknNhMJIwoCIgwCJQ8GIg0GHgsFHQsDHQsDGgkCFwcBFAUBDwIBDAEBEAcFKRYONSsn6enp/v7+////tra25+fn////////////////////////////////////9vb3p6eo////////////////////////+O/v9+fo9ebp8+To7uLo6eDp39zp1NfpzNXqytbrzdnv09zx////oKKmRDovbVIuX043SkM7aVtJgm9VhWJHh0UlgkcoViAQPBYMJwwEIQwFGQkFFgYDFQYBEgQBEAIBDgEACwEABwAACwEBBwAAFAoHKxgPLiEb9PT0////9vb1sLCw5+fn////////////////////////////////////9vb2sbCx//////////////////////////////z8//z7//v7/fv7/Pr88vHz2tre5OXq4ePn9ff7////////paarRDs0fWNCZUspUEQ1PjcxSkI6bmFRhVM6ZSwZc0kuRiEWHQkGJA8KHg0HEQMBEQMBEQMBDwEBDQABDQAADQABDgICBwEBHhAKLBgNJhYOxMbI0dPW09XYm5yf6ejp////////////////////////////////////+Pf4oaGk0tTX0tPX0tPX0tPX0tPX0dPX0tPX0tTX0tTX0tTX0tTX0tTX0NLVzM3Qzc7Szc/Szs/SwsPFu7y+b3F3TEM4fGdMeV06YkopTEI2MiwqLSglW0w9iWpGkWxBjWdBVzUjGAUCHAsEHw0GFwYDFgUBEwMBEAEBDwECDgABDwMCEQYEMhwONB0PKBcNcHmJd4GSeIKTaG547Orq//7+//v8/vv8/fv9/Pv++/r++fr++fr++vv/+Pj6eX2GdX6QdoCRdoCRdoCRd4CRd4CRd4CRdX+QdX6Pdn+QdX6PdX6PdX6PdX6PdH6OdH2OcHmKZnCAWmNxUFZfUUtFZ1ZFfGhNd1kwXUYoTk9OVGFnNSsjcVtBh21KcksyaCUUHwYDFQcCMBkLOyEPHAoDFQUAFAMBEAIBDAEBDAECHgwHSicRPB0JMRoLHSU6HCU8GSI6NTlG7+jo//X2/PHz+/D09+/28u757O786Oz+5+z+6/D/8fP+UVRfICQ1KCs6LC06KSo4HyU4HCI1GR8xJzFEJzFEISk7Iio7Iys8Iio7JCs8LTZFQ01bSFFfTFZjVF1nXWNqWl5iRT0+YlJEgWlKcE8nWkw6gJSZWmBcOCkdQTMnKBkSHwoEGQkCIBAIJBQLRCoVPycWGwgGFAIAEQMBBQABBwABKBIKSyUKRyIFPyINExszERkzDhYxLjFA7ePj/PPz+e7w+O7x9u708O336+z65+v75uv86u/97PD9SUxbGRoqIyIvKCUvLCcuHx8sExktCw8gGiI0KTRHGCAzGCAxGSIzGyIzHSQ0KDE/PEVRU15pU11oVmBnWmFnX2ZrU1RYYFBEgWhOg2ZDZUQfW1NGZGpqOzIqGhMQGAsFHgwEJRUNJxgRKBcRKBgUOSUbOSUcHQoHCwAAAAAAAgABGQoEJxIDOR0FPyMMFBw0Exs0EBgyMDFA7+no+vv8+fr7/f7+/////////////////////////P7/R0pcGBkqISEvJyQvKycvLSguGx0tDRIjEBUnKzZJHyg7GSAyGyIzGiIyFhwrHCIxMDpITVhkU11oV2BoW2FoXWJpYGZqUUpIc11GhWtNgmE4ZEQfRDcpIRsZHAwFJBEIMR8ZMyIbNSIZNyIZNSEYSC4dVDciQCofEAkIAAAACwQCQCAHNxwFHA4EIRIIFh4xFh0yExsxKio4opqapqeorKytr6+vr6+vr6+vr6+vr6+vr6+vraysoaOqNjpLGRsqIB8tJCEsJiIrKyUpJSEpFBkoExYmISo6ICk5GR4vGh8vGSAuFx0qHyUzMTtINT9LO0VOP0dOQkZNQ0hOREhKOzU2SDguYkouZk4tXT4VOCQTHg8LIhEKLSEaNCQfNCMbOCMYPycZUTojXDgXYDsVWTkZOSYZDg0OGREMPR4IKBUKHRMMKRoN',
@@ -18,70 +20,70 @@
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const hash = (x, y, k) => { let h = Math.imul(x + 101, 374761393) ^ Math.imul(y + 57, 668265263) ^ Math.imul(k + 13, 1274126177); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const soft = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
+  // slow-changing noise, 0 to 1
+  const cloud = (x, y, k) => { const X = Math.floor(x), Y = Math.floor(y), u = soft(x - X), v = soft(y - Y); return mix(mix(hash(X, Y, k), hash(X + 1, Y, k), u), mix(hash(X, Y + 1, k), hash(X + 1, Y + 1, k), u), v); };
   const nameOf = path => Object.keys(COVERS).find(k => path.includes(k));
 
-  /* a full-window canvas of squares; draw(t): 0 = none, 1 = all */
-  const board = (name, ox, oy) => {
+  /* a full-window canvas; draw(ms) shows the squares that long after the click, the same on both pages.
+     shift: where the first row starts, so the squares fall on the grid of the homepage photo */
+  const board = (name, shift) => {
     const cv = document.createElement('canvas'), cx = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
     const W = innerWidth, H = innerHeight, phone = matchMedia('(orientation: portrait) and (max-width: 1100px), (max-width: 700px)').matches;
-    const s = W / (phone ? PHONE_COLS : COLS), C = Math.round(W / s), R = Math.ceil(H / s);
+    const s = W / (phone ? PHONE_COLS : COLS), C = phone ? PHONE_COLS : COLS, z = phone ? 7 : 11, top = shift * s - s, squares = [];
     cv.setAttribute('aria-hidden', 'true');
     cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100%;z-index:2147483647;pointer-events:none';
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     const px = atob(COVERS[name]), k = Math.max(W / W0, H / H0), dx = (W - W0 * k) / 2, dy = (H - H0 * k) / 2;
-    // blobs: spread over a loose grid so they never bunch up; the seed comes from the click, so both pages agree
-    const n = phone ? PHONE_BLOBS : BLOBS, across = phone ? 2 : 3, down = Math.ceil(n / across), seed = name.length;
-    const blobs = [{ x: ox / s, y: oy / s, r: phone ? 3.2 : 4.2 }];
-    for (let i = 0; i < n; i++) blobs.push({
-      x: (i % across + .15 + .7 * hash(i, 1, seed)) / across * C, y: (Math.floor(i / across) + .15 + .7 * hash(i, 2, seed)) / down * R,
-      r: (phone ? 1.4 : 1.8) + (phone ? 2 : 2.8) * hash(i, 3, seed)
-    });
-    const cells = [];
-    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
-      const near = Math.min(...blobs.map(b => (Math.hypot(c + .5 - b.x, r + .5 - b.y) + (hash(c, r, 5) - .5) * 2.6) / b.r));
-      if (near > 1) continue;
-      const X = (c + .5) * s, Y = Math.min(H - 1, (r + .5) * s);
+    let low = 9, high = -9;
+    for (let r = 0; top + r * s < H; r++) for (let c = 0; c < C; c++) {
+      const curl = z * (.75 * Math.sin(c / z * 1.15 + 21) + 1.1 * cloud(c / (z * 1.3), r / (z * 1.5), 21));   // streams that bend on their way across
+      const shape = clamp((cloud(c / (z * 2.2), (r + curl) / (z * .72), 22) - .5) * 1.75 + .5), side = Math.min(c + .5, C - c - .5) / (C / 2);
+      const at = .52 * side + .36 * shape + .12 * hash(c, r, 23);
+      low = Math.min(low, at); high = Math.max(high, at);
+      // colour: the cover's average at this spot, whites held back so the screen never flashes; some squares stay black, as around the photos
+      const X = (c + .5) * s, Y = clamp(top + (r + .5) * s, 0, H - 1), z0 = hash(c, r, 6);
       const i = (clamp(Math.floor((Y - dy) / k), 0, H0 - 1) * W0 + clamp(Math.floor((X - dx) / k), 0, W0 - 1)) * 3;
-      const lum = (px.charCodeAt(i) * .3 + px.charCodeAt(i + 1) * .59 + px.charCodeAt(i + 2) * .11) / 255;
-      const m = (1 - .38 * lum * lum) * (1 + (.2 - .16 * lum) * (hash(c, r, 2) - .5));   // whites held back so the screen never flashes
-      const col = [0, 1, 2].map(j => Math.min(255, Math.round(px.charCodeAt(i + j) * m)));
-      cells.push({
-        x: Math.round(c * s * dpr), y: Math.round(r * s * dpr), w: Math.round((c + 1) * s * dpr) - Math.round(c * s * dpr), h: Math.round((r + 1) * s * dpr) - Math.round(r * s * dpr),
-        at: clamp(near) * (1 - GROW),
-        gold: hash(c, r, 6) > .93, col: `rgb(${col})`
+      const lum = (px.charCodeAt(i) * .3 + px.charCodeAt(i + 1) * .59 + px.charCodeAt(i + 2) * .11) / 255, m = (1 - .55 * lum * lum) * (1 + (.3 - .2 * lum) * (hash(c, r, 2) - .5));
+      const x0 = Math.round(c * s * dpr), y0 = Math.round((top + r * s) * dpr);
+      squares.push({
+        x: x0, y: y0, w: Math.round((c + 1) * s * dpr) - x0, h: Math.round((top + (r + 1) * s) * dpr) - y0, at,
+        go: .45 * clamp(1.6 * (.72 * cloud(c / (z * .5), r / (z * .5), 61) + .28 * hash(c, r, 62)) - .3),   // when it starts to melt
+        col: z0 > .993 ? GOLD : z0 < .3 ? '#000' : `rgb(${[0, 1, 2].map(j => Math.min(255, Math.round(px.charCodeAt(i + j) * m)))})`
       });
     }
-    const draw = (t, opening) => {
-      cx.clearRect(0, 0, cv.width, cv.height);
-      const veil = opening ? clamp(1 - t / .5) : clamp(t / .9);
-      if (veil > 0) { cx.fillStyle = `rgba(0,0,0,${veil})`; cx.fillRect(0, 0, cv.width, cv.height); }
-      for (const q of cells) {
-        const g = clamp((t - (opening ? 1 - GROW - q.at : q.at)) / GROW), size = opening ? 1 - g : g;   // grow from the middle, shrink from the rim
-        if (size <= 0) continue;
-        cx.fillStyle = q.gold ? ACCENT : q.col;
-        const f = Math.ceil(size * 4) / 4, w = Math.round(q.w * f), h = Math.round(q.h * f);   // grows in steps, not smoothly
-        cx.fillRect(q.x + ((q.w - w) >> 1), q.y + ((q.h - h) >> 1), w, h);
+    for (const q of squares) q.at = (q.at - low) / (high - low);
+    // ms since the click; melt from 0 (all there) to 1 (all gone)
+    const draw = (ms, melt = 0) => {
+      const k = ms / RUSH, u = k * k / (k + .22), t = (REACH + EDGE) * (1 - Math.exp(-1.75 * u));   // one curve: starts gently, slows down, never quite stops
+      cx.globalAlpha = 1; cx.clearRect(0, 0, cv.width, cv.height);
+      const veil = soft(clamp((k - .2) / .8)) * (1 - soft(clamp(melt / .85)));
+      if (veil > 0) { cx.globalAlpha = veil; cx.fillStyle = '#000'; cx.fillRect(0, 0, cv.width, cv.height); }
+      for (const q of squares) {
+        const a = soft(clamp((t - q.at) / EDGE)) * (1 - soft(clamp((melt - q.go) / .55))); if (a <= .004) continue;
+        cx.globalAlpha = a; cx.fillStyle = q.col; cx.fillRect(q.x, q.y, q.w, q.h);
       }
     };
     return { cv, draw };
-  };
-  const run = (ms, ease, step, done) => {
-    const t0 = performance.now(); let over = false;
-    const end = () => { if (over) return; over = true; clearTimeout(late); step(1); done(); };
-    const late = setTimeout(end, ms + 250);   // never leaves the page covered, even if frames stop
-    const f = now => { if (over) return; const t = clamp((now - t0) / ms); if (t >= 1) return end(); step(ease(t)); requestAnimationFrame(f); };
-    requestAnimationFrame(f);
   };
 
   /* ---------- arriving ---------- */
   let from = null;
   try { from = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch {}
-  if (from && from.name === nameOf(location.pathname) && Date.now() - from.time < 15000 && COVERS[from.name]) {
-    const b = board(from.name, from.x * innerWidth, from.y * innerHeight);
-    b.draw(0, true); document.body.appendChild(b.cv);
-    let begun = false;
-    const begin = () => { if (begun) return; begun = true; run(ARRIVE, t => t, t => b.draw(t, true), () => b.cv.remove()); };
-    addEventListener('DOMContentLoaded', begin); setTimeout(begin, 1200);
+  if (from && from.name === nameOf(location.pathname) && Date.now() - from.start < 15000) {
+    const b = board(from.name, from.shift), clock = () => Math.max(RUSH, Date.now() - from.start);
+    b.draw(clock()); document.body.appendChild(b.cv);
+    let going = false, melt = 0, last = 0, over = false;
+    const end = () => { over = true; b.cv.remove(); };
+    const go = () => { if (!going) { going = true; setTimeout(end, MELT + 700); } };   // never leaves squares behind
+    const f = now => {
+      if (over) return;
+      if (going) melt += Math.min(34, now - last) / MELT;   // a slow frame while the page loads doesn't make it jump
+      last = now; if (melt >= 1) return end();
+      b.draw(clock(), melt); requestAnimationFrame(f);
+    };
+    requestAnimationFrame(f);
+    addEventListener('DOMContentLoaded', () => requestAnimationFrame(go)); setTimeout(go, 1500);
   }
 
   /* ---------- leaving ---------- */
@@ -89,19 +91,23 @@
   const linkOf = e => {
     const a = e.target.closest?.('a[href]'); if (!a) return null;
     const url = new URL(a.href), name = nameOf(url.pathname);
-    return name && a.target !== '_blank' && name !== nameOf(location.pathname) ? { a, url, name } : null;
+    return name && a.target !== '_blank' && name !== nameOf(location.pathname) ? { url, name } : null;
   };
   addEventListener('click', e => {
     const l = linkOf(e);
     if (!l || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault(); if (leaving) return;
-    const r = l.a.getBoundingClientRect(), key = !e.detail;   // opened from the keyboard: start at the link itself
-    const x = key ? clamp(r.left + r.width / 2, 0, innerWidth) : e.clientX, y = key ? clamp(r.top + r.height / 2, 0, innerHeight) : e.clientY;
-    leaving = board(l.name, x, y); document.body.appendChild(leaving.cv);
-    run(LEAVE, t => t, t => leaving.draw(t), () => {
-      try { sessionStorage.setItem(KEY, JSON.stringify({ name: l.name, x: x / innerWidth, y: y / innerHeight, time: Date.now() })); } catch {}
+    const stage = document.querySelector('.px__stage'), s = innerWidth / (matchMedia('(orientation: portrait) and (max-width: 1100px), (max-width: 700px)').matches ? PHONE_COLS : COLS);
+    const shift = stage ? ((stage.getBoundingClientRect().top / s) % 1 + 1) % 1 : 0;
+    const b = leaving = board(l.name, shift), start = Date.now(); document.body.appendChild(b.cv);
+    let sent = false;
+    const send = () => {
+      if (sent) return; sent = true;
+      try { sessionStorage.setItem(KEY, JSON.stringify({ name: l.name, shift, start })); } catch {}
       location.href = l.url.href;
-    });
+    };
+    const f = () => { if (leaving !== b) return; const ms = Date.now() - start; b.draw(ms); if (ms >= RUSH) send(); requestAnimationFrame(f); };   // keeps moving until the next page takes over
+    f(); setTimeout(send, RUSH + 200);
   });
   // coming back with the browser's back button: the page may be restored as it was left, so take the squares away
   addEventListener('pageshow', e => { if (e.persisted && leaving) { leaving.cv.remove(); leaving = null; } });

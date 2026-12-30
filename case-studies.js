@@ -49,11 +49,12 @@
 
   /* ---------- case studies ---------- */
   const section = $('.px'), stage = $('.px__stage'), cv = $('.px__canvas'), cx = cv.getContext('2d');
+  // same order as the case studies in index.html; seed: picks the pattern of the cut-outs
   // place: where the photo sits (w = share of the window); keep: areas of the photo that stay whole;
   // show: share of the photo's height that must fit the band, from: how much of the crop comes off the top
   const setup = [
-    { wide: .78, show: .87, from: .55, focus: .21, keep: [[0, .22, .59, .88], [.63, .16, .98, .84]] },
-    { wide: 1, show: .69, from: .80, focus: .50, keep: [[.33, .29, .69, .92]] }
+    { seed: 50, wide: 1, show: .69, from: .80, focus: .50, keep: [[.33, .29, .69, .92]] },
+    { seed: 0, wide: .78, show: .87, from: .55, focus: .21, keep: [[0, .22, .59, .88], [.63, .16, .98, .84]] }
   ];
   const scenes = $$('.px__item').map((el, i) => ({
     el, i, ...setup[i], head: $('.px__head', el), img: Object.assign(new Image(), { src: el.dataset.src })
@@ -86,7 +87,7 @@
     m.drawImage(full, 0, 0, C * s * dpr, R * s * dpr, 0, 0, C * 4, R * 4); a.drawImage(mid, 0, 0, C, R);
 
     // 0 = cut out, 1 = flat square, 2 = photo
-    const kind = new Uint8Array(C * R), loose = new Uint8Array(C * R), S = sc.i * 50;
+    const kind = new Uint8Array(C * R), loose = new Uint8Array(C * R), S = sc.seed;
     const n = (c, r, q) => .6 * hash(c >> 1, r >> 1, S + q) + .4 * hash(Math.floor(c / 3), Math.floor(r / 2), S + q + 1);
     for (let c = 0; c < C; c++) {
       const u = c / C;
