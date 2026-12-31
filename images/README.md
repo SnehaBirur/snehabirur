@@ -2,7 +2,7 @@
 
 Every image on the page loads from this folder by number. To change one, export your design as
 `N.png` (same number, same `.png` extension) and overwrite the file here; reload the page.
-Exception: 26, 27, 28, 29 and `norton/3` load from the lighter `.jpg` copies, and 5 from `5-poster-small.jpg`
+Exception: 26, 27, 28, 29, 33 and `norton/3` load from the lighter `.jpg` copies, and 5 from `5-poster-small.jpg`
 (chatbot page). Replace those files for a change to show. The full-size originals are not in this folder: they are kept
 in `tvs-case-study originals`, next to the project folder on the Mac.
 
@@ -26,8 +26,9 @@ different shape (noted), so keep key content near the centre.
 | 27 | Home: first fold, product shot (inside the grey panel) | 900 × 566 | |
 | 28 | Home: Conversational AI Chatbot cover | 2792 × 1884 | crop and colours are tuned to the picture in `case-studies.js` and `page-transition.js` |
 | 29 | Home: Norton Connect App cover | 2792 × 1884 | same; the full-size original is `norton/29.png` in the originals folder |
+| 33 | Home: Board Games cover | same as 28 and 29 | same |
 
-The images above (except 26–29, which are on the homepage) belong to the Conversational AI Chatbot page. The Norton
+The images above (except 26–29 and 33, which are on the homepage) belong to the Conversational AI Chatbot page. The Norton
 Connect App page uses its own copies, with the same numbers, in `images/norton/`. 
 "Making, breaking & testing" uses videos and named pictures on both pages instead of numbers:
 
@@ -46,9 +47,15 @@ Three more images are used only on the Norton Connect App page, also in `images/
 | 31 | How I did it differently: Benchmarking | 2372 × 1582 |
 | 32 | How I did it differently: user flow | 2372 × 1582 |
 
+The Board Games page uses named pictures in `images/games/` (`.webp`):
+
+- Photos and posters: `prayana-play-1`, `variety-poster` and so on. Overwrite the file with the same name and proportions.
+- Loose pieces of the moving game artworks: names starting `p-` (Prayana), `v-` (99 Variety), `m-` (Mundina Nildhana),
+  `c-` (Map of Change) and `e-` (EdQuest). Their places are set in `board-games.html`, how they move in `games.css`.
+
 Videos (optional): slot 5 can also play a video. Put the file next to the page and
 set `data-src="videos/N.mp4"` on the `<video>` in the case study page; the video covers the image
 once it loads.
 
-Share previews (shown when a page link is pasted in chat or social apps): `share-chatbot.jpg`, `share-norton.jpg`, 1200 x 630.
+Share previews (shown when a page link is pasted in chat or social apps): `share-chatbot.jpg`, `share-norton.jpg`, `share-board-games.jpg`, 1200 x 630.
 The site font loads from the `fonts` folder next to the HTML files: publish that folder too.
