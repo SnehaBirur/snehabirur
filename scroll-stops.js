@@ -4,14 +4,16 @@
 (() => {
   'use strict';
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const GLIDE = 620, REST = 260;   // ms: travel to the next stop, then the shortest stay there
+  const quick = !!document.querySelector('.bt');   // Board Games: the screen stands still, so there is no journey to watch
+  const GLIDE = quick ? 160 : 620, REST = quick ? 160 : 260;   // ms: travel to the next stop, then the shortest stay there
   const SETTLE = 180;              // ms without scrolling before a loose position moves to its nearest stop
 
-  const work = document.querySelector('.px'), home = document.querySelector('.home');
+  const work = document.querySelector('.px, .bt'), home = document.querySelector('.home');
   const stops = () => {
     const H = innerHeight, top = work.getBoundingClientRect().top + scrollY, max = document.documentElement.scrollHeight - H, end = top + work.offsetHeight;
-    const list = [0, top, end - H, max];
-    if (home.offsetHeight > H + 40) list.push(top - H);   // short windows: stop at the end of the first section too
+    const n = work.querySelectorAll('.px__item, .bt__set').length - 1, list = [0, max];
+    for (let i = 0; i <= n; i++) list.push(top + (end - H - top) * i / n);
+    if (home && home.offsetHeight > H + 40) list.push(top - H);   // short windows: stop at the end of the first section too
     if (max > end + 40) list.push(end);                   // and at the top of a footer taller than the window
     return [...new Set(list.map(v => Math.round(Math.min(max, Math.max(0, v)))))].sort((a, b) => a - b);
   };

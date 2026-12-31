@@ -54,7 +54,8 @@
   // show: share of the photo's height that must fit the band, from: how much of the crop comes off the top
   const setup = [
     { seed: 50, wide: 1, show: .69, from: .80, focus: .50, keep: [[.33, .29, .69, .92]] },
-    { seed: 0, wide: .78, show: .87, from: .55, focus: .21, keep: [[0, .22, .59, .88], [.63, .16, .98, .84]] }
+    { seed: 0, wide: .78, show: .87, from: .55, focus: .21, keep: [[0, .22, .59, .88], [.63, .16, .98, .84]] },
+    { seed: 12, wide: 1, show: .69, from: .70, focus: .52, keep: [[.30, .36, .90, .95]] }
   ];
   const scenes = $$('.px__item').map((el, i) => ({
     el, i, ...setup[i], head: $('.px__head', el), img: Object.assign(new Image(), { src: el.dataset.src })
@@ -126,7 +127,7 @@
 
   const draw = () => {
     if (!scenes[0].kind) return;
-    const { s, dpr } = g, from = p <= 1 ? null : scenes[0], to = p <= 1 ? scenes[0] : scenes[1], t = p <= 1 ? p : p - 1;
+    const { s, dpr } = g, at = clamp(Math.ceil(p) - 1, 0, scenes.length - 1), from = at ? scenes[at - 1] : null, to = scenes[at], t = p - at;
     const accent = css('--accent'), W = .3;
     cx.clearRect(0, 0, cv.width, cv.height); cx.imageSmoothingEnabled = false;
     for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
@@ -164,7 +165,8 @@
     const b = section.getBoundingClientRect(), H = innerHeight;
     if (b.top > 0) return clamp((H * .84 - b.top) / (H * .72));
     const q = clamp(-b.top / (b.height - H));
-    return q < .48 ? 1 + .13 * clamp((q - .26) / .22) : 2 - .10 * clamp((.70 - q) / .22);
+    const n = scenes.length - 1, i = Math.min(Math.floor(q * n), n - 1), f = q * n - i;
+    return 1 + i + (f < .48 ? .13 * clamp((f - .26) / .22) : 1 - .10 * clamp((.70 - f) / .22));
   };
   const warm = (map, e, el, key) => {
     const b = el.getBoundingClientRect(), s = g.s, x = (e.clientX - b.left) / s, y = (e.clientY - b.top) / s;
@@ -186,7 +188,7 @@
     if (Math.abs(goal - p) > .0008) { p += clamp((goal - p) * (1 - Math.exp(-dt * 9)), -dt * 2.4, dt * 2.4); dirty = true; }
     if (stageOn && (dirty || touch.size || beatNow)) { draw(); dirty = false; }
     cool(touch, dt);
-    show(p > 1.5 ? 1 : p > .72 ? 0 : -1);
+    show(p > .72 ? clamp(Math.round(p) - 1, 0, scenes.length - 1) : -1);
     requestAnimationFrame(frame);
   };
 
@@ -194,7 +196,7 @@
   scenes.forEach(sc => $('.px__link', sc.el).addEventListener('focus', e => {
     if (!e.target.matches(':focus-visible')) return;
     const top = section.getBoundingClientRect().top + scrollY, run = section.offsetHeight - innerHeight;
-    scrollTo(0, top + run * sc.i);
+    scrollTo(0, top + run * sc.i / (scenes.length - 1));
   }));
 
   layout(); addEventListener('resize', layout);

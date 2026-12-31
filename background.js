@@ -11,6 +11,7 @@
   const TALL = 210;      // px above and below the cursor
   const REST = 1400;     // ms without moving before the folds go back
 
+  const heldScroll = () => scrollY - (window.curtainHeld || 0);   // Board Games page: the curtain stays put while its screen is fixed
   const pattern = document.querySelector('.pattern');
   if (!pattern || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;   // smaller, no sway or overshoot
@@ -102,13 +103,13 @@
       const k = goal > pos[i] ? 46 : 16, damp = 2 * Math.sqrt(k) * (calm ? 1 : .78);
       vel[i] += ((goal - pos[i]) * k - vel[i] * damp) * dt;
       pos[i] += vel[i] * dt;
-      if (held) { if (pos[i] < .03) high[i] = my + scrollY; else high[i] += (my + scrollY - high[i]) * Math.min(1, dt * 7); }
+      if (held) { if (pos[i] < .03) high[i] = my + heldScroll(); else high[i] += (my + heldScroll() - high[i]) * Math.min(1, dt * 7); }
       if (Math.abs(pos[i]) > .002 || Math.abs(vel[i]) > .002) busy = true; else if (!held) pos[i] = vel[i] = 0;
-      const y = Math.round(Math.max(0, Math.min(8191, high[i] - scrollY + 2000)) * 8);
+      const y = Math.round(Math.max(0, Math.min(8191, high[i] - heldScroll() + 2000)) * 8);
       data[i * 4] = Math.max(0, Math.min(1.5, pos[i])) / 1.5 * 255; data[i * 4 + 1] = y >> 8; data[i * 4 + 2] = y & 255; data[i * 4 + 3] = 255;
     }
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
-    gl.uniform1f(U('scroll'), scrollY);
+    gl.uniform1f(U('scroll'), heldScroll());
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     raf = busy ? requestAnimationFrame(frame) : 0;
   };

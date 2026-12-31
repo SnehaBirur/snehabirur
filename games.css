@@ -1,0 +1,97 @@
+/* Board Games page: one fixed screen. The title sits in the middle, pictures around it; games.js swaps both per game.
+   Places come from the HTML: --x and --w in the 2792 frame, --y in % of the height; --px, --py, --ph, --pw on phones. */
+.games { --small: max(var(--text-min), calc(var(--u-text) * 30)); }
+.bt { position: relative; height: calc(var(--n) * 100vh); height: calc(var(--n) * 100svh); }
+.bt__stage { position: sticky; top: 0; height: 100vh; height: 100svh; margin-inline: calc(var(--frame-side) * -1); padding-inline: var(--frame-side); overflow: clip; }
+.bt__stop { position: absolute; left: 0; top: calc(var(--i) * 100vh); top: calc(var(--i) * 100svh); width: 1px; height: 100vh; height: 100svh; pointer-events: none; }
+.bt__set { position: absolute; inset: 0 var(--frame-side); visibility: hidden; }
+.bt__set.is-on { visibility: visible; }
+
+/* behind each game: a faint line drawing on its theme and a breath of its colour, kept clear of the title */
+.bt__bg { position: absolute; inset: 0 calc(var(--frame-side) * -1); pointer-events: none; opacity: var(--bg-strength, .3); --hole: 36% 34%;
+  background: radial-gradient(75% 70% at 50% 108%, var(--glow), transparent);
+  -webkit-mask: radial-gradient(var(--hole) at 50% 50%, transparent 45%, #000 100%); mask: radial-gradient(var(--hole) at 50% 50%, transparent 45%, #000 100%); }
+.bt__bg svg { display: block; width: 100%; height: 100%; }
+.bt__bg circle { fill: var(--bg); }
+.bg-draw { stroke-dasharray: 1; }
+.bg-run { stroke-dasharray: .022 2; opacity: .9; }
+.bg-turn { transform-origin: 1396px 785px; }
+.bt__set.is-on .bt__bg { animation: bg-in .5s ease-out !important; }
+.bt__set.is-on .bg-draw { animation: bg-draw 1.2s cubic-bezier(.3, 0, .2, 1) !important; }
+.bt__set.is-on .bg-run { animation: bg-run 16s 1.2s linear infinite backwards !important; }
+.bt__set.is-on .bg-turn { animation: bg-turn 180s linear infinite !important; }
+@keyframes bg-in { from { opacity: 0; } }
+@keyframes bg-draw { from { stroke-dashoffset: 1; } }
+@keyframes bg-run { from { stroke-dashoffset: .022; } to { stroke-dashoffset: -1; } }
+@keyframes bg-turn { to { rotate: 360deg; } }
+
+.bt__name { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.bt__title { display: grid; font-size: calc(var(--u) * 224); font-weight: 300; line-height: .98; letter-spacing: 0; white-space: nowrap; }
+.bt__line:last-child { color: var(--accent); }
+.bt__line + .bt__line { margin-left: calc(var(--u) * 200); }
+.bt__sub { position: absolute; right: 0; top: calc(100% + var(--u) * 44); font-size: var(--small); line-height: 1; white-space: nowrap; }
+.bt__line + .bt__line, .bt__sub { transition: color .5s; }
+
+.bt__shot { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--y) * 1%); width: calc(var(--u) * var(--w)); aspect-ratio: var(--a); transform-origin: var(--o); rotate: var(--t); }
+.bt__set.is-on .bt__shot { animation: bt-settle .6s cubic-bezier(.2, 1.5, .4, 1) !important; }
+@keyframes bt-settle { from { rotate: calc(var(--t) * -1.6); } }   /* put down on the table with a little swing */
+.bt__pic, .bt__pic img { width: 100%; height: 100%; }
+.bt__pic img { object-fit: cover; }
+
+/* under the cursor: this picture grows in colour, everything else turns black and white. !important keeps it smooth with Reduce Motion on */
+.bt__shot { transition: scale .45s cubic-bezier(.16, 1, .3, 1), rotate .45s cubic-bezier(.16, 1, .3, 1), filter .3s !important; }
+.bt__title, .bt__sub, .bt__bg, .nav__badge, .folds { transition: filter .3s !important; }
+@media (hover: hover) {
+  .bt__shot:hover { scale: 1.6; rotate: 0deg; z-index: 2; }
+  .bt__shot--mock:hover { scale: 1.35; }
+  .bt__set:has(.bt__shot:hover) .bt__shot:not(:hover) { filter: grayscale(1) brightness(.6); }
+  :root:has(.bt__shot:hover) :is(.bt__title, .bt__sub) { filter: grayscale(1) brightness(.6); }
+  :root:has(.bt__shot:hover) :is(.nav__badge, .folds, .bt__bg) { filter: grayscale(1); }
+}
+
+/* The game artworks: loose cards that move while their game is on screen. Runs with Reduce Motion on as well, by choice.
+   Places come from the HTML; --r is a card's own angle, --i its turn, --dx and --dy the way to where it comes from. */
+.mock { position: relative; }
+.mock .mock__bit { position: absolute; height: auto; object-fit: fill; rotate: var(--r, 0deg); }
+.bt__set.is-on .is-dealt { animation: mock-deal .7s calc(.12s + var(--i, 0) * .09s) cubic-bezier(.2, 1.2, .4, 1) backwards, mock-pick 7s calc(2s + var(--i, 0) * .55s) ease-in-out infinite !important; }
+.bt__set.is-on .is-hand { animation: mock-rise .6s calc(.12s + var(--i, 0) * .07s) cubic-bezier(.2, 1.4, .4, 1) backwards, mock-pick 6s calc(1.4s + var(--i, 0) * .4s) ease-in-out infinite !important; }
+.bt__set.is-on .is-pile { animation: mock-toss .6s calc(.08s + var(--i, 0) * .022s) cubic-bezier(.2, 1.2, .4, 1) backwards, mock-sway calc(3.4s + var(--i, 0) * .13s) calc(1.2s + var(--i, 0) * -.7s) ease-in-out infinite alternate !important; }
+.bt__set.is-on .is-served { animation: mock-serve 8s calc(.7s + var(--i, 0) * .4s) cubic-bezier(.3, 0, .2, 1) infinite backwards !important; }
+.bt__set.is-on .is-ticket { animation: mock-ticket 7s 1s cubic-bezier(.5, 0, .2, 1) infinite !important; }
+.bt__set.is-on .is-fan { animation: mock-fan 7s calc(.2s + var(--i, 0) * -.05s) cubic-bezier(.5, 0, .2, 1) infinite !important; }
+.bt__set.is-on .is-cubes { animation: mock-hop 4.5s calc(1.2s + var(--i, 0) * .16s) ease-in-out infinite !important; }
+.bt__set.is-on .is-paper, .bt__set.is-on .is-deck { animation: mock-sway 4s calc(var(--i, 0) * -1.3s) ease-in-out infinite alternate !important; }
+@keyframes mock-deal { from { translate: var(--dx) var(--dy); rotate: 60deg; opacity: 0; } }
+@keyframes mock-rise { from { translate: 0 70%; rotate: 0deg; opacity: 0; } }
+@keyframes mock-toss { from { translate: 0 -60%; rotate: calc(var(--r, 0deg) + 50deg); opacity: 0; } }
+@keyframes mock-pick { 0%, 18%, 100% { translate: 0; rotate: var(--r, 0deg); } 8% { translate: 0 -16%; rotate: calc(var(--r, 0deg) + 5deg); } }
+@keyframes mock-sway { from { rotate: calc(var(--r, 0deg) - 2.5deg); translate: 0 1%; } to { rotate: calc(var(--r, 0deg) + 2.5deg); translate: 0 -2%; } }
+@keyframes mock-serve { 0% { translate: 40% -190%; rotate: 30deg; opacity: 0; } 9%, 84% { translate: 0; rotate: 0deg; opacity: 1; } 91%, 100% { translate: 0 -40%; rotate: -8deg; opacity: 0; } }
+@keyframes mock-ticket { 0%, 6%, 94%, 100% { translate: 0; rotate: var(--r); } 24%, 72% { translate: var(--dx) var(--dy); rotate: -1.5deg; } 15% { translate: calc(var(--dx) * .5) calc(var(--dy) * .5 - 50%); rotate: 14deg; } }
+@keyframes mock-fan { 0%, 84%, 100% { translate: var(--dx) var(--dy); rotate: 14deg; } 14%, 70% { translate: 0; rotate: var(--r); } }
+@keyframes mock-hop { 0%, 22%, 100% { translate: 0; rotate: 0deg; } 9% { translate: 0 -45%; rotate: 8deg; } 15% { translate: 0; } 18% { translate: 0 -10%; } }
+@media (hover: hover) { .bt__set:has(.bt__shot:hover) .bt__shot:not(:hover) .mock__bit { animation-play-state: paused !important; } }
+
+.games__outro { position: relative; margin: 0; padding: calc(var(--u) * 190) calc(var(--u) * var(--page-side)) calc(var(--u) * 70); background: var(--bg); border-image: linear-gradient(var(--bg) 0 0) fill 0 / 0 / 0 var(--frame-side); }
+/* the nav has no bar of its own here: it would cut the fixed screen */
+.nav::before { display: none; }
+.footer, .footer__words { background: var(--bg); }
+.footer { border-image-source: linear-gradient(var(--bg) 0 0); }
+
+/* touch: one flick, one game (mouse and trackpad: scroll-stops.js) */
+@media not all and (hover: hover) and (pointer: fine) {
+  html { scroll-snap-type: y mandatory; }
+  .bt__stop { scroll-snap-align: start; scroll-snap-stop: always; }
+  .games__outro { scroll-snap-align: start; }
+  .footer { scroll-snap-align: end; }
+}
+
+@media (orientation: portrait) and (max-width: 1100px), (max-width: 700px) and (min-height: 501px), (max-width: 700px) and (pointer: fine), (max-width: 700px) and (pointer: none) {
+  .bt__bg { --hole: 95% 24%; }
+  .bt__title { font-size: calc(var(--p) * 56); }
+  .bt__line + .bt__line { margin-left: calc(var(--p) * 36); }
+  .bt__sub { top: calc(100% + var(--p) * 12); }
+  .bt__shot { --size: min(var(--ph) * 1vh * var(--a), var(--p) * var(--pw)); left: calc(var(--p) * var(--px)); top: calc(var(--py) * 1%); width: var(--size); }
+  .bt__shot--r { left: auto; right: calc(var(--p) * var(--px)); }
+  .games__outro { padding: calc(var(--p) * 72) var(--side); }
+}
